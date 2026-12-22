@@ -1,0 +1,59 @@
+import os
+import json
+import feedparser
+from datetime import datetime
+from google import genai
+
+# Initialize Gemini client (reads GEMINI_API_KEY from environment)
+client = genai.Client()
+
+FEEDS = [
+    "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "https://openai.com/news/rss.xml",
+    "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
+]
+
+def get_raw_articles(limit_per_feed=3):
+    articles = []
+    for url in FEEDS:
+        feed = feedparser.parse(url)
+        for entry in feed.entries[:limit_per_feed]:
+            articles.append({
+                "title": entry.title,
+                "link": entry.link,
+                "raw_summary": getattr(entry, "summary", "")[:300]
+            })
+    return articles[:6]
+
+def summarize_with_gemini(articles):
+    prompt = f"""
+You are curating a daily, zero-noise AI briefing for a minimalist learning-and-earning app.
+For each article below, return a strict JSON array where each object has:
+- "title": crisp, clickbait-free title (max 10 words)
+- "category": one word (e.g., "Model", "Tool", "Research", "Industry")
+- "summary": 2 clean, direct sentences explaining what happened and why it matters
+- "earn": 1 concrete, realistic sentence on how a student/builder can learn from or earn with this update
+- "link": exact original URL from input
+
+Articles:
+{json.dumps(articles)}
+
+Return ONLY valid JSON. No markdown fences, no extra text.
+"""
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt
+    )
+    text = response.text.strip().removeprefix("```json").removesuffix("```").strip()
+    return json.loads(text)
+
+if __name__ == "__main__":
+    raw = get_raw_articles()
+    curated = summarize_with_gemini(raw)
+    output = {
+        "date": datetime.now().strftime("%B %d, %Y"),
+        "updates": curated
+    }
+    with open("updates.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=2, ensure_ascii=False)
+    print(f"Saved {len(curated)} AI updates for {output['date']}")
