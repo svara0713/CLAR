@@ -4,178 +4,366 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daily AI Pulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #ffffff;
-      --text: #111111;
-      --muted: #666666;
-      --border: #e5e5e5;
-      --subtle: #f7f7f7;
+      --surface: #f8f8fa;
+      --surface-hover: #f2f2f6;
+      --border: #e8e8ee;
+      --text: #111114;
+      --muted: #5c5c66;
+      --subtle: #8b8b96;
+      --accent: #111114;
+      --accent-soft: #f0f0f4;
+      --radius: 18px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top center, #f4f4f8 0%, #ffffff 42%);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.55;
+      min-height: 100vh;
+      padding: 28px 16px 64px;
+      -webkit-font-smoothing: antialiased;
     }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
     header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 18px;
       margin-bottom: 28px;
+      padding: 0 4px;
     }
-    h1 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
-    .date { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 18px;
-      background: #fff;
-    }
-    .category {
-      font-size: 0.72rem;
-      text-transform: uppercase;
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
       letter-spacing: 0.08em;
-      color: var(--muted);
+      text-transform: uppercase;
+      color: var(--subtle);
       margin-bottom: 6px;
     }
-    .title {
-      font-size: 1.05rem;
-      font-weight: 600;
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .date {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: #d8d8e2;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.045);
+      transform: translateY(-1px);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
       margin-bottom: 8px;
     }
-    .title a { color: var(--text); text-decoration: none; }
-    .title a:hover { text-decoration: underline; }
-    .summary { font-size: 0.92rem; color: #333; margin-bottom: 16px; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    button {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease;
+
+    .summary {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
     }
-    button:hover { background: var(--subtle); }
-    button.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--surface-hover);
+      border-color: #d4d4de;
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
     .panel {
       display: none;
-      margin-top: 12px;
-      padding: 12px;
-      background: var(--subtle);
-      border-radius: 8px;
-      font-size: 0.88rem;
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      animation: fadeIn 0.18s ease;
     }
+
     .panel.open { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
     textarea {
       width: 100%;
+      min-height: 76px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      margin-top: 6px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      background: #ffffff;
+      color: var(--text);
       resize: vertical;
-      background: #fff;
     }
-    .saved-note { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--text);
+    }
+
+    .saved-hint {
+      font-size: 11px;
+      color: var(--subtle);
+      margin-top: 6px;
+    }
+
+    .earn-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .earn-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .earn-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .earn-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 4px;
+    }
+
+    .earn-text {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 48px 16px;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Daily AI Pulse</h1>
-    <div class="date" id="date">Loading today's briefing...</div>
-  </header>
-  <main id="feed"></main>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Automated AI Brief</div>
+      <h1>Daily AI Pulse</h1>
+      <div class="date" id="date">Loading latest updates...</div>
+    </header>
+    <main id="feed"></main>
+  </div>
 
   <script>
-    const getStore = (key) => JSON.parse(localStorage.getItem(key) || "{}");
-    const setStore = (key, val) => localStorage.setItem(key, JSON.stringify(val));
+    const DDL_KEY = 'daily_ai_pulse_ddl';
+    const WUL_KEY = 'daily_ai_pulse_wul';
 
-    async function loadUpdates() {
-      try {
-        const res = await fetch("updates.json");
-        const data = await res.json();
-        document.getElementById("date").textContent = data.date;
-        renderFeed(data.updates);
-      } catch (e) {
-        document.getElementById("feed").innerHTML =
-          "<p style='color:#666'>No updates yet. Run fetch_news.py to generate today's pulse.</p>";
-      }
-    }
+    const getStore = (k) => JSON.parse(localStorage.getItem(k) || '{}');
+    const setStore = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-    function renderFeed(updates) {
-      const feed = document.getElementById("feed");
-      const ddl = getStore("ddl_saved");
-      const wul = getStore("wul_notes");
-
-      feed.innerHTML = updates.map((item, i) => {
-        const id = item.link;
-        const isSaved = !!ddl[id];
-        const savedText = wul[id] || "";
-
+    function renderEarn(earn) {
+      if (earn && typeof earn === 'object') {
+        const angles = [
+          { key: 'freelance', label: 'Freelance / Service' },
+          { key: 'content', label: 'Creator / Content' },
+          { key: 'product', label: 'Product / Template' },
+          { key: 'skill', label: 'Skill / Career' }
+        ];
         return `
-          <article class="card">
-            <div class="category">${item.category}</div>
-            <div class="title"><a href="${item.link}" target="_blank" rel="noopener">${item.title}</a></div>
-            <p class="summary">${item.summary}</p>
-            <div class="actions">
-              <button class="${isSaved ? "active" : ""}" onclick="toggleDDL(this, '${encodeURIComponent(id)}')">
-                ${isSaved ? "Saved in DDL" : "DDL · Deep Dive Later"}
-              </button>
-              <button onclick="togglePanel('wul-${i}')">WUL · What You Learned</button>
-              <button onclick="togglePanel('earn-${i}')">Earn</button>
-            </div>
-
-            <div class="panel" id="wul-${i}">
-              <strong>Write 1 thing you learned:</strong>
-              <textarea rows="2" placeholder="In your own words..." oninput="saveWUL('${encodeURIComponent(id)}', this.value, 'status-${i}')">${savedText}</textarea>
-              <div class="saved-note" id="status-${i}">${savedText ? "Saved locally" : ""}</div>
-            </div>
-
-            <div class="panel" id="earn-${i}">
-              <strong>Earn angle:</strong> ${item.earn}
-            </div>
-          </article>
+          <div class="earn-grid">
+            ${angles.map(a => earn[a.key] ? `
+              <div class="earn-box">
+                <div class="earn-label">${a.label}</div>
+                <div class="earn-text">${earn[a.key]}</div>
+              </div>
+            ` : '').join('')}
+          </div>
         `;
-      }).join("");
-    }
-
-    function toggleDDL(btn, encodedId) {
-      const id = decodeURIComponent(encodedId);
-      const ddl = getStore("ddl_saved");
-      if (ddl[id]) {
-        delete ddl[id];
-        btn.classList.remove("active");
-        btn.textContent = "DDL · Deep Dive Later";
-      } else {
-        ddl[id] = true;
-        btn.classList.add("active");
-        btn.textContent = "Saved in DDL";
       }
-      setStore("ddl_saved", ddl);
+      return `<div class="earn-box"><div class="earn-label">Earn Angle</div><div class="earn-text">${earn || 'Explore ways to apply this update.'}</div></div>`;
     }
 
-    function togglePanel(id) {
-      document.getElementById(id).classList.toggle("open");
+    async function loadFeed() {
+      const feed = document.getElementById('feed');
+      const dateEl = document.getElementById('date');
+
+      try {
+        const res = await fetch('updates.json?t=' + Date.now());
+        if (!res.ok) throw new Error('No feed');
+        const data = await res.json();
+
+        const items = Array.isArray(data) ? data : (data.updates || []);
+        dateEl.textContent = data.date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+        if (!items.length) {
+          feed.innerHTML = '<div class="empty">No updates yet. Run your GitHub Actions workflow to fetch today’s AI news.</div>';
+          return;
+        }
+
+        const ddl = getStore(DDL_KEY);
+        const wul = getStore(WUL_KEY);
+
+        feed.innerHTML = items.map((item, i) => {
+          const id = item.id || item.title || String(i);
+          const isSaved = !!ddl[id];
+          const note = wul[id] || '';
+          const earnData = item.earn || item.earn_angle || '';
+
+          return `
+            <article class="card">
+              <span class="badge">${item.category || 'UPDATE'}</span>
+              <h2>${item.title}</h2>
+              <p class="summary">${item.summary}</p>
+
+              <div class="actions">
+                <button class="ddl-btn ${isSaved ? 'active' : ''}" data-id="${encodeURIComponent(id)}">
+                  ${isSaved ? 'Saved in DDL' : 'DDL · Deep Dive Later'}
+                </button>
+                <button class="wul-btn" data-target="wul-${i}">WUL · What You Learned</button>
+                <button class="earn-btn" data-target="earn-${i}">Earn Angles (4)</button>
+              </div>
+
+              <div class="panel" id="wul-${i}">
+                <label>Write 1 thing you learned:</label>
+                <textarea data-id="${encodeURIComponent(id)}" placeholder="In your own words...">${note}</textarea>
+                <div class="saved-hint">Saved locally on this device.</div>
+              </div>
+
+              <div class="panel" id="earn-${i}">
+                ${renderEarn(earnData)}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.ddl-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = decodeURIComponent(btn.dataset.id);
+            const store = getStore(DDL_KEY);
+            if (store[id]) {
+              delete store[id];
+              btn.classList.remove('active');
+              btn.textContent = 'DDL · Deep Dive Later';
+            } else {
+              store[id] = true;
+              btn.classList.add('active');
+              btn.textContent = 'Saved in DDL';
+            }
+            setStore(DDL_KEY, store);
+          });
+        });
+
+        document.querySelectorAll('.wul-btn, .earn-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const panel = document.getElementById(btn.dataset.target);
+            const isOpen = panel.classList.toggle('open');
+            btn.classList.toggle('active', isOpen);
+          });
+        });
+
+        document.querySelectorAll('textarea').forEach(area => {
+          area.addEventListener('input', () => {
+            const id = decodeURIComponent(area.dataset.id);
+            const store = getStore(WUL_KEY);
+            store[id] = area.value;
+            setStore(WUL_KEY, store);
+          });
+        });
+      } catch (e) {
+        dateEl.textContent = '';
+        feed.innerHTML = '<div class="empty">Could not load updates.json yet.</div>';
+      }
     }
 
-    function saveWUL(encodedId, val, statusId) {
-      const id = decodeURIComponent(encodedId);
-      const wul = getStore("wul_notes");
-      wul[id] = val;
-      setStore("wul_notes", wul);
-      document.getElementById(statusId).textContent = "Saved locally";
-    }
-
-    loadUpdates();
+    loadFeed();
   </script>
 </body>
 </html>
