@@ -32,7 +32,7 @@ For each article below, return a strict JSON array where each object has:
 - "title": crisp, clickbait-free title (max 10 words)
 - "category": one word (e.g., "Model", "Tool", "Research", "Industry")
 - "summary": 2 clean, direct sentences explaining what happened and why it matters
-- "earn": an object with 4 distinct, practical monetization angles:
+- "earn":an object with 4 distinct, practical monetization angles:
     - "freelance": 1 concrete paid service a student/dev could offer around this
     - "content": 1 high-engagement Reel/post idea around this
     - "product": 1 small digital template, tool, or guide to build/sell
