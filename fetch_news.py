@@ -58,6 +58,22 @@ if __name__ == "__main__":
         "date": datetime.now().strftime("%B %d, %Y"),
         "updates": curated
     }
-    with open("updates.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=2, ensure_ascii=False)
+    path = "updates.json"
+    history = []
+
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            try:
+                existing = json.load(f)
+                history = existing if isinstance(existing, list) else [existing]
+            except json.JSONDecodeError:
+                history = []
+
+    # Replace today's entry if it already exists, otherwise add to the top
+    history = [entry for entry in history if entry.get("date") != output["date"]]
+    history.insert(0, output)
+    history = history[:30]
+
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(history, f, indent=2, ensure_ascii=False)
     print(f"Saved {len(curated)} AI updates for {output['date']}")
