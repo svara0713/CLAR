@@ -243,8 +243,8 @@
   </div>
 
   <script>
-    const DDL_KEY = 'daily_ai_pulse_ddl';
-    const WUL_KEY = 'daily_ai_pulse_wul';
+    const DDL_KEY = 'CLAR_ddl';
+    const WUL_KEY = 'CLAR_wul';
 
     const getStore = (k) => JSON.parse(localStorage.getItem(k) || '{}');
     const setStore = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -280,8 +280,11 @@
         if (!res.ok) throw new Error('No feed');
         const data = await res.json();
 
-        const items = Array.isArray(data) ? data : (data.updates || []);
-        dateEl.textContent = data.date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        const days = Array.isArray(data) ? data : [data];
+const items = days.flatMap(day =>
+  (day.updates || []).map(item => ({ ...item, _date: day.date || '' }))
+);
+dateEl.textContent = days[0]?.date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
         if (!items.length) {
           feed.innerHTML = '<div class="empty">No updates yet. Run your GitHub Actions workflow to fetch today’s AI news.</div>';
@@ -296,8 +299,14 @@
           const isSaved = !!ddl[id];
           const note = wul[id] || '';
           const earnData = item.earn || item.earn_angle || '';
-
+          
+           const prevDate = i > 0 ? items[i - 1]._date : items[0]._date;
+    const dateHeading = (i > 0 && item._date && item._date !== prevDate)
+      ? `<div class="date-divider" style="margin: 28px 0 12px; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: #777; border-top: 1px solid #e5e5e5; padding-top: 16px;">${item._date}</div>`
+      : '';
+          
           return `
+          ${dateHeading}
             <article class="card">
               <span class="badge">${item.category || 'UPDATE'}</span>
               <h2>${item.title}</h2>
