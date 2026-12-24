@@ -40,8 +40,16 @@
     }
 
     header {
-      margin-bottom: 28px;
+      margin-bottom: 20px;
       padding: 0 4px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .eyebrow {
@@ -61,10 +69,89 @@
       color: var(--text);
     }
 
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
     .date {
       font-size: 14px;
       color: var(--muted);
-      margin-top: 4px;
+    }
+
+    /* Controls: Search & Filter Pills */
+    .controls {
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--text);
+      box-shadow: 0 0 0 3px rgba(17, 17, 20, 0.05);
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .date-divider {
+      margin: 28px 0 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .card {
@@ -83,6 +170,14 @@
       transform: translateY(-1px);
     }
 
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .badge {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
@@ -95,7 +190,20 @@
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+    }
+
+    .source-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--subtle);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .source-link:hover {
+      color: var(--text);
+      border-color: var(--text);
     }
 
     .card h2 {
@@ -111,6 +219,13 @@
       font-size: 14.5px;
       color: var(--muted);
       margin-bottom: 18px;
+    }
+
+    .summary.clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .actions {
@@ -141,6 +256,12 @@
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
+    }
+
+    button.btn-mini {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      border-radius: 8px;
     }
 
     .panel {
@@ -230,17 +351,127 @@
       padding: 48px 16px;
       font-size: 14px;
     }
+
+    /* Slide-over Drawer for Saved DDL & WUL Notes */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 20, 0.25);
+      backdrop-filter: blur(2px);
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(400px, 100vw);
+      height: 100vh;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.08);
+      padding: 24px 20px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      z-index: 100;
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-header h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .drawer-section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin: 18px 0 10px;
+    }
+
+    .drawer-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .drawer-item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .drawer-item-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--subtle);
+      margin-bottom: 6px;
+    }
+
+    .drawer-item-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      white-space: pre-wrap;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="eyebrow">Automated AI Brief</div>
-      <h1>CLAR</h1>
-      <div class="date" id="date">Loading latest updates...</div>
+      <div class="header-top">
+        <div>
+          <div class="eyebrow">Automated AI Brief</div>
+          <h1>CLAR</h1>
+          <div class="date-row">
+            <div class="date" id="date">Loading latest updates...</div>
+            <button class="btn-mini" id="readLatestBtn" style="display:none;">Read Brief</button>
+          </div>
+        </div>
+        <button id="openDrawerBtn">Saved & Notes</button>
+      </div>
     </header>
+
+    <div class="controls" id="controls" style="display:none;">
+      <input type="search" id="searchInput" class="search-input" placeholder="Search headlines, topics, or dates..." />
+      <div class="pills" id="filterPills"></div>
+    </div>
+
     <main id="feed"></main>
   </div>
+
+  <!-- Slide-over Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <h3>DDL & WUL Archive</h3>
+      <button class="btn-mini" id="closeDrawerBtn">Close</button>
+    </div>
+    <div id="drawerContent"></div>
+  </aside>
 
   <script>
     const DDL_KEY = 'CLAR_ddl';
@@ -248,6 +479,24 @@
 
     const getStore = (k) => JSON.parse(localStorage.getItem(k) || '{}');
     const setStore = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    let allItems = [];
+    let allDays = [];
+    let activeFilter = 'ALL';
+    let searchQuery = '';
+    let speakingDate = null;
+
+    function getItemId(item, i) {
+      return item.id || item.title || String(i);
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function renderEarn(earn) {
       if (earn && typeof earn === 'object') {
@@ -262,14 +511,292 @@
             ${angles.map(a => earn[a.key] ? `
               <div class="earn-box">
                 <div class="earn-label">${a.label}</div>
-                <div class="earn-text">${earn[a.key]}</div>
+                <div class="earn-text">${escapeHtml(earn[a.key])}</div>
               </div>
             ` : '').join('')}
           </div>
         `;
       }
-      return `<div class="earn-box"><div class="earn-label">Earn Angle</div><div class="earn-text">${earn || 'Explore ways to apply this update.'}</div></div>`;
+      return `<div class="earn-box"><div class="earn-label">Earn Angle</div><div class="earn-text">${escapeHtml(earn || 'Explore ways to apply this update.')}</div></div>`;
     }
+
+    // Audio / Read Brief via SpeechSynthesis
+    function toggleSpeakDate(dateStr, btn) {
+      if (!('speechSynthesis' in window)) {
+        alert('Audio reading is not supported in this browser.');
+        return;
+      }
+
+      if (speakingDate === dateStr) {
+        window.speechSynthesis.cancel();
+        speakingDate = null;
+        updateAudioButtons();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const dayItems = allItems.filter(it => it._date === dateStr);
+      if (!dayItems.length) return;
+
+      const script = `CLAR brief for ${dateStr}. ` + dayItems.map((it, idx) =>
+        `Story ${idx + 1}: ${it.title}. ${it.summary}`
+      ).join(' ');
+
+      const utter = new SpeechSynthesisUtterance(script);
+      utter.rate = 1.02;
+      utter.onend = () => { speakingDate = null; updateAudioButtons(); };
+      utter.onerror = () => { speakingDate = null; updateAudioButtons(); };
+
+      speakingDate = dateStr;
+      updateAudioButtons();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updateAudioButtons() {
+      const latestDate = allDays[0]?.date;
+      const latestBtn = document.getElementById('readLatestBtn');
+      if (latestBtn && latestDate) {
+        latestBtn.textContent = speakingDate === latestDate ? 'Stop Audio' : 'Read Brief';
+        latestBtn.classList.toggle('active', speakingDate === latestDate);
+      }
+      document.querySelectorAll('.divider-audio-btn').forEach(btn => {
+        const d = btn.dataset.date;
+        btn.textContent = speakingDate === d ? 'Stop Audio' : 'Read Brief';
+        btn.classList.toggle('active', speakingDate === d);
+      });
+    }
+
+    function renderPills() {
+      const pillsEl = document.getElementById('filterPills');
+      const ddl = getStore(DDL_KEY);
+      const wul = getStore(WUL_KEY);
+
+      const categories = [...new Set(allItems.map(it => (it.category || 'UPDATE').toUpperCase()))];
+      const savedCount = allItems.filter((it, i) => !!ddl[getItemId(it, i)]).length;
+      const wulCount = allItems.filter((it, i) => !!(wul[getItemId(it, i)] || '').trim()).length;
+
+      const pillDefs = [
+        { key: 'ALL', label: `All (${allItems.length})` },
+        ...categories.map(c => ({ key: c, label: c })),
+        { key: '__DDL__', label: `Saved DDL (${savedCount})` },
+        { key: '__WUL__', label: `WUL Notes (${wulCount})` }
+      ];
+
+      pillsEl.innerHTML = pillDefs.map(p => `
+        <button class="pill ${activeFilter === p.key ? 'active' : ''}" data-filter="${escapeHtml(p.key)}">
+          ${escapeHtml(p.label)}
+        </button>
+      `).join('');
+
+      pillsEl.querySelectorAll('.pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderPills();
+          renderFeed();
+        });
+      });
+
+      const openDrawerBtn = document.getElementById('openDrawerBtn');
+      openDrawerBtn.textContent = savedCount ? `Saved & Notes (${savedCount})` : 'Saved & Notes';
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('feed');
+      const ddl = getStore(DDL_KEY);
+      const wul = getStore(WUL_KEY);
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = allItems.map((item, i) => ({ item, i })).filter(({ item, i }) => {
+        const id = getItemId(item, i);
+        const cat = (item.category || 'UPDATE').toUpperCase();
+
+        if (activeFilter === '__DDL__' && !ddl[id]) return false;
+        if (activeFilter === '__WUL__' && !(wul[id] || '').trim()) return false;
+        if (activeFilter !== 'ALL' && activeFilter !== '__DDL__' && activeFilter !== '__WUL__' && cat !== activeFilter) return false;
+
+        if (q) {
+          const hay = `${item.title || ''} ${item.summary || ''} ${cat} ${item._date || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        feed.innerHTML = '<div class="empty">No matching updates found. Try clearing your search or filter.</div>';
+        return;
+      }
+
+      let lastDate = null;
+      feed.innerHTML = filtered.map(({ item, i }, idx) => {
+        const id = getItemId(item, i);
+        const isSaved = !!ddl[id];
+        const note = wul[id] || '';
+        const earnData = item.earn || item.earn_angle || '';
+        const url = item.url || item.link || '';
+
+        const showDivider = item._date && item._date !== lastDate && idx > 0;
+        lastDate = item._date;
+
+        const dateHeading = showDivider ? `
+          <div class="date-divider">
+            <span>${escapeHtml(item._date)}</span>
+            <button class="btn-mini divider-audio-btn" data-date="${escapeHtml(item._date)}">Read Brief</button>
+          </div>
+        ` : '';
+
+        return `
+          ${dateHeading}
+          <article class="card">
+            <div class="card-top">
+              <span class="badge">${escapeHtml(item.category || 'UPDATE')}</span>
+              ${url ? `<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Read source ↗</a>` : ''}
+            </div>
+            <h2>${escapeHtml(item.title)}</h2>
+            <p class="summary">${escapeHtml(item.summary)}</p>
+
+            <div class="actions">
+              <button class="ddl-btn ${isSaved ? 'active' : ''}" data-id="${encodeURIComponent(id)}">
+                ${isSaved ? 'Saved in DDL' : 'DDL · Deep Dive Later'}
+              </button>
+              <button class="wul-btn ${note.trim() ? 'active' : ''}" data-target="wul-${i}">
+                ${note.trim() ? 'WUL · Note Added' : 'WUL · What You Learned'}
+              </button>
+              <button class="earn-btn" data-target="earn-${i}">Earn Angles (4)</button>
+            </div>
+
+            <div class="panel" id="wul-${i}">
+              <label>Write 1 thing you learned:</label>
+              <textarea data-id="${encodeURIComponent(id)}" placeholder="In your own words...">${escapeHtml(note)}</textarea>
+              <div class="saved-hint">Saved locally on this device.</div>
+            </div>
+
+            <div class="panel" id="earn-${i}">
+              ${renderEarn(earnData)}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.divider-audio-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleSpeakDate(btn.dataset.date, btn));
+      });
+
+      document.querySelectorAll('.ddl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = decodeURIComponent(btn.dataset.id);
+          const store = getStore(DDL_KEY);
+          if (store[id]) {
+            delete store[id];
+            btn.classList.remove('active');
+            btn.textContent = 'DDL · Deep Dive Later';
+          } else {
+            store[id] = true;
+            btn.classList.add('active');
+            btn.textContent = 'Saved in DDL';
+          }
+          setStore(DDL_KEY, store);
+          renderPills();
+        });
+      });
+
+      document.querySelectorAll('.wul-btn, .earn-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const panel = document.getElementById(btn.dataset.target);
+          const isOpen = panel.classList.toggle('open');
+          btn.classList.toggle('active', isOpen);
+        });
+      });
+
+      document.querySelectorAll('textarea').forEach(area => {
+        area.addEventListener('input', () => {
+          const id = decodeURIComponent(area.dataset.id);
+          const store = getStore(WUL_KEY);
+          store[id] = area.value;
+          setStore(WUL_KEY, store);
+          renderPills();
+        });
+      });
+
+      updateAudioButtons();
+    }
+
+    function renderDrawer() {
+      const content = document.getElementById('drawerContent');
+      const ddl = getStore(DDL_KEY);
+      const wul = getStore(WUL_KEY);
+
+      const savedItems = allItems
+        .map((item, i) => ({ item, id: getItemId(item, i) }))
+        .filter(({ id }) => !!ddl[id]);
+
+      const notedItems = allItems
+        .map((item, i) => ({ item, id: getItemId(item, i), note: (wul[getItemId(item, i)] || '').trim() }))
+        .filter(({ note }) => !!note);
+
+      let html = `<div class="drawer-section-title">Saved for Deep Dive (${savedItems.length})</div>`;
+      if (!savedItems.length) {
+        html += `<p style="font-size:13px;color:var(--subtle);">No stories saved in DDL yet.</p>`;
+      } else {
+        html += savedItems.map(({ item, id }) => `
+          <div class="drawer-item">
+            <div class="drawer-item-meta">${escapeHtml(item._date || '')} · ${escapeHtml(item.category || 'UPDATE')}</div>
+            <div class="drawer-item-title">${escapeHtml(item.title)}</div>
+            <button class="btn-mini drawer-unsave" data-id="${encodeURIComponent(id)}" style="margin-top:6px;">Remove from DDL</button>
+          </div>
+        `).join('');
+      }
+
+      html += `<div class="drawer-section-title">Your WUL Notes (${notedItems.length})</div>`;
+      if (!notedItems.length) {
+        html += `<p style="font-size:13px;color:var(--subtle);">No notes written yet. Open WUL on any card to jot down what you learned.</p>`;
+      } else {
+        html += notedItems.map(({ item, note }) => `
+          <div class="drawer-item">
+            <div class="drawer-item-meta">${escapeHtml(item._date || '')}</div>
+            <div class="drawer-item-title">${escapeHtml(item.title)}</div>
+            <div class="drawer-item-note">${escapeHtml(note)}</div>
+          </div>
+        `).join('');
+      }
+
+      content.innerHTML = html;
+
+      content.querySelectorAll('.drawer-unsave').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = decodeURIComponent(btn.dataset.id);
+          const store = getStore(DDL_KEY);
+          delete store[id];
+          setStore(DDL_KEY, store);
+          renderPills();
+          renderFeed();
+          renderDrawer();
+        });
+      });
+    }
+
+    function openDrawer() {
+      renderDrawer();
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderFeed();
+    });
+
+    document.getElementById('readLatestBtn').addEventListener('click', () => {
+      if (allDays[0]?.date) toggleSpeakDate(allDays[0].date);
+    });
 
     async function loadFeed() {
       const feed = document.getElementById('feed');
@@ -280,92 +807,23 @@
         if (!res.ok) throw new Error('No feed');
         const data = await res.json();
 
-        const days = Array.isArray(data) ? data : [data];
-const items = days.flatMap(day =>
-  (day.updates || []).map(item => ({ ...item, _date: day.date || '' }))
-);
-dateEl.textContent = days[0]?.date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        allDays = Array.isArray(data) ? data : [data];
+        allItems = allDays.flatMap(day =>
+          (day.updates || []).map(item => ({ ...item, _date: day.date || '' }))
+        );
 
-        if (!items.length) {
+        dateEl.textContent = allDays[0]?.date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+        if (!allItems.length) {
           feed.innerHTML = '<div class="empty">No updates yet. Run your GitHub Actions workflow to fetch today’s AI news.</div>';
           return;
         }
 
-        const ddl = getStore(DDL_KEY);
-        const wul = getStore(WUL_KEY);
+        document.getElementById('controls').style.display = 'flex';
+        document.getElementById('readLatestBtn').style.display = 'inline-block';
 
-        feed.innerHTML = items.map((item, i) => {
-          const id = item.id || item.title || String(i);
-          const isSaved = !!ddl[id];
-          const note = wul[id] || '';
-          const earnData = item.earn || item.earn_angle || '';
-          
-           const prevDate = i > 0 ? items[i - 1]._date : items[0]._date;
-    const dateHeading = (i > 0 && item._date && item._date !== prevDate)
-      ? `<div class="date-divider" style="margin: 28px 0 12px; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: #777; border-top: 1px solid #e5e5e5; padding-top: 16px;">${item._date}</div>`
-      : '';
-          
-          return `
-          ${dateHeading}
-            <article class="card">
-              <span class="badge">${item.category || 'UPDATE'}</span>
-              <h2>${item.title}</h2>
-              <p class="summary">${item.summary}</p>
-
-              <div class="actions">
-                <button class="ddl-btn ${isSaved ? 'active' : ''}" data-id="${encodeURIComponent(id)}">
-                  ${isSaved ? 'Saved in DDL' : 'DDL · Deep Dive Later'}
-                </button>
-                <button class="wul-btn" data-target="wul-${i}">WUL · What You Learned</button>
-                <button class="earn-btn" data-target="earn-${i}">Earn Angles (4)</button>
-              </div>
-
-              <div class="panel" id="wul-${i}">
-                <label>Write 1 thing you learned:</label>
-                <textarea data-id="${encodeURIComponent(id)}" placeholder="In your own words...">${note}</textarea>
-                <div class="saved-hint">Saved locally on this device.</div>
-              </div>
-
-              <div class="panel" id="earn-${i}">
-                ${renderEarn(earnData)}
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        document.querySelectorAll('.ddl-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const id = decodeURIComponent(btn.dataset.id);
-            const store = getStore(DDL_KEY);
-            if (store[id]) {
-              delete store[id];
-              btn.classList.remove('active');
-              btn.textContent = 'DDL · Deep Dive Later';
-            } else {
-              store[id] = true;
-              btn.classList.add('active');
-              btn.textContent = 'Saved in DDL';
-            }
-            setStore(DDL_KEY, store);
-          });
-        });
-
-        document.querySelectorAll('.wul-btn, .earn-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const panel = document.getElementById(btn.dataset.target);
-            const isOpen = panel.classList.toggle('open');
-            btn.classList.toggle('active', isOpen);
-          });
-        });
-
-        document.querySelectorAll('textarea').forEach(area => {
-          area.addEventListener('input', () => {
-            const id = decodeURIComponent(area.dataset.id);
-            const store = getStore(WUL_KEY);
-            store[id] = area.value;
-            setStore(WUL_KEY, store);
-          });
-        });
+        renderPills();
+        renderFeed();
       } catch (e) {
         dateEl.textContent = '';
         feed.innerHTML = '<div class="empty">Could not load updates.json yet.</div>';
