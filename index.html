@@ -530,6 +530,13 @@
     let activeFilter = 'ALL';
     let searchQuery = '';
     let speakingDate = null;
+    const CATEGORY_IMAGES = {
+      INDUSTRY: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=75',
+      TOOL:     'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=75',
+      MODEL:    'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=75',
+      RESEARCH: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=75',
+      PRODUCT:  'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=75'
+    };
 
     function getItemId(item, i) {
       return item.id || item.title || String(i);
