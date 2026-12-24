@@ -701,6 +701,7 @@
         const note = wul[id] || '';
         const earnData = item.earn || item.earn_angle || '';
         const url = item.url || item.link || '';
+        const catKey = (item.category || 'UPDATE').toUpperCase();
         const catPool = CATEGORY_IMAGES[catKey] || [];
         const imgUrl = item.image || (catPool.length ? catPool[i % catPool.length] : '');
         
