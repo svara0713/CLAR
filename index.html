@@ -191,7 +191,34 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
+    
+     /* Earthy Brown & Slate Blue Category Tints */
+    .badge[data-cat="INDUSTRY"] { background: #eef2f6; color: #2c4257; border-color: #d6e0ea; }
+    .badge[data-cat="TOOL"]     { background: #f0f4f8; color: #334e68; border-color: #d9e2ec; }
+    .badge[data-cat="MODEL"]    { background: #f4f1ec; color: #5c4938; border-color: #e4ddd3; }
+    .badge[data-cat="RESEARCH"] { background: #f5efe6; color: #6b4f35; border-color: #e6dac8; }
+    .badge[data-cat="PRODUCT"]  { background: #f3ece7; color: #593e2e; border-color: #e2d5cb; }
 
+    /* Active Button Tints */
+    .ddl-btn.active { background: #2c4257; border-color: #2c4257; color: #fff; }
+    .wul-btn.active { background: #5c4332; border-color: #5c4332; color: #fff; }
+    .pill[data-filter="__DDL__"].active { background: #2c4257; border-color: #2c4257; }
+    .pill[data-filter="__WUL__"].active { background: #5c4332; border-color: #5c4332; }
+
+    /* Subtle warm-paper + cool-mist top glow */
+    body {
+      background:
+        radial-gradient(circle at 18% 0%, #f1ede8 0%, transparent 40%),
+        radial-gradient(circle at 82% 0%, #edf2f6 0%, transparent 38%),
+        #fcfcfb;
+    }
+
+    /* Audio playing state */
+    #readLatestBtn.active, .divider-audio-btn.active {
+      background: #334e68;
+      border-color: #334e68;
+      color: #fff;
+    }
     .source-link {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
