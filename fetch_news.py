@@ -13,6 +13,30 @@ FEEDS = [
     "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
 ]
 
+def extract_image(entry):
+    # 1. Check media:content
+    media_content = getattr(entry, "media_content", None)
+    if media_content and isinstance(media_content, list):
+        for m in media_content:
+            if m.get("url"):
+                return m["url"]
+
+    # 2. Check media:thumbnail
+    media_thumb = getattr(entry, "media_thumbnail", None)
+    if media_thumb and isinstance(media_thumb, list):
+        for t in media_thumb:
+            if t.get("url"):
+                return t["url"]
+
+    # 3. Check enclosures
+    enclosures = getattr(entry, "enclosures", None)
+    if enclosures and isinstance(enclosures, list):
+        for e in enclosures:
+            if e.get("href") and "image" in e.get("type", "image"):
+                return e["href"]
+
+    return ""
+
 def get_raw_articles(limit_per_feed=3):
     articles = []
     for url in FEEDS:
@@ -21,6 +45,7 @@ def get_raw_articles(limit_per_feed=3):
             articles.append({
                 "title": entry.title,
                 "link": entry.link,
+                "image": extract_image(entry),
                 "raw_summary": getattr(entry, "summary", "")[:300]
             })
     return articles[:6]
@@ -33,11 +58,12 @@ For each article below, return a strict JSON array where each object has:
 - "category": one word (e.g., "Model", "Tool", "Research", "Industry")
 - "summary": 2 clean, direct sentences explaining what happened and why it matters
 - "earn": an object with 4 distinct, practical monetization angles:
-    - "freelance": 1 concrete paid service a student/dev could offer around this
-    - "content": 1 high-engagement Reel/post idea around this
-    - "product": 1 small digital template, tool, or guide to build/sell
-    - "skill": 1 specific technical skill worth learning from this
+  - "freelance": 1 concrete paid service a student/dev could offer around this
+  - "content": 1 high-engagement Reel/post idea around this
+  - "product": 1 small digital template, tool, or guide to build/sell
+  - "skill": 1 specific technical skill worth learning from this
 - "link": exact original URL from input
+- "image": exact image URL from input (or "" if empty)
 
 Articles:
 {json.dumps(articles)}
