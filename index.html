@@ -531,11 +531,29 @@
     let searchQuery = '';
     let speakingDate = null;
     const CATEGORY_IMAGES = {
-      INDUSTRY: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=75',
-      TOOL:     'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=75',
-      MODEL:    'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=75',
-      RESEARCH: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=75',
-      PRODUCT:  'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=75'
+      INDUSTRY: [
+        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=75',
+        'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75',
+        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=75'
+      ],
+      TOOL: [
+        'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=75',
+        'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=75'
+      ],
+      MODEL: [
+        'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=75',
+        'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=75'
+      ],
+      RESEARCH: [
+        'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=75',
+        'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=75'
+      ],
+      PRODUCT: [
+        'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=75',
+        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=75'
+      ]
+    };
+      
     };
 
     function getItemId(item, i) {
@@ -685,8 +703,8 @@
         const note = wul[id] || '';
         const earnData = item.earn || item.earn_angle || '';
         const url = item.url || item.link || '';
-        const catKey = (item.category || 'UPDATE').toUpperCase();
-        const imgUrl = item.image || CATEGORY_IMAGES[catKey] || '';
+        const catPool = CATEGORY_IMAGES[catKey] || [];
+        const imgUrl = item.image || (catPool.length ? catPool[i % catPool.length] : '');
         
         const showDivider = item._date && item._date !== lastDate && idx > 0;
         lastDate = item._date;
