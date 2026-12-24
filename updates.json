@@ -5,77 +5,77 @@
       {
         "title": "Sam Altman Proposes Federal Agency for AI Safety",
         "category": "Industry",
-        "summary": "OpenAI CEO Sam Altman has called for a dedicated federal agency to oversee AI safety as model capabilities surpass human intelligence. This proposal highlights the growing push for institutional regulation to manage frontier AI risks.",
+        "summary": "OpenAI CEO Sam Altman has called for a dedicated federal agency to oversee AI safety as model capabilities surpass human intelligence. This proposal highlights the growing push for institutional regulation to manage frontier artificial intelligence risks.",
         "earn": {
-          "freelance": "Offer AI compliance and regulatory audit consulting for startups.",
-          "content": "Break down what a federal AI agency means for tech founders in a short video.",
-          "product": "Sell an AI Compliance Checklist template for growing tech companies.",
+          "freelance": "Offer AI compliance and regulatory readiness consulting for small tech startups.",
+          "content": "Break down what a federal AI agency means for independent developers in a 60-second Reel.",
+          "product": "Sell a compliance checklist template for businesses navigating emerging AI regulations.",
           "skill": "AI governance and policy analysis"
         },
         "link": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
         "image": ""
       },
       {
-        "title": "Inside Anthropic: AI Agents Run Operations",
+        "title": "Inside Anthropic: Autonomous Agents Run Operations",
         "category": "Industry",
-        "summary": "Reports reveal that Anthropic is heavily operated by tens of thousands of autonomous AI agents while human staff struggle to keep pace. This milestone signals a major shift toward agent-first enterprise operations.",
+        "summary": "Reports reveal that Anthropic operates with tens of thousands of autonomous AI agents while human staff struggle to keep pace. This milestone signals a major shift toward hyper-automated corporate workflows driven by frontier AI models.",
         "earn": {
-          "freelance": "Set up multi-agent automation workflows for small business clients.",
-          "content": "Share a jaw-dropping case study on how AI agents are running a major lab.",
-          "product": "Launch a starter kit of pre-configured multi-agent orchestration prompts.",
-          "skill": "Multi-agent workflow orchestration"
+          "freelance": "Set up multi-agent automation workflows for small business clients using modern orchestration tools.",
+          "content": "Share a jaw-dropping case study Reel on how AI agents are running a major tech lab.",
+          "product": "Sell a ready-to-deploy template for multi-agent project management pipelines.",
+          "skill": "Multi-agent systems orchestration"
         },
-        "link": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+        "link": "https://techcrunch.com/2026/12/23/inside-anthropic-agents-run-the-show-humans-try-to-catch-up/",
         "image": ""
       },
       {
-        "title": "Palo Alto Networks Acquires Terra Security",
+        "title": "Palo Alto Networks Acquires Terra Security for AI Defense",
         "category": "Industry",
-        "summary": "Palo Alto Networks is acquiring Terra Security to help organizations patch vulnerabilities before AI-driven attackers exploit them. The deal emphasizes the escalating race to secure corporate infrastructure against automated cyber threats.",
+        "summary": "Palo Alto Networks is acquiring Terra Security to help organizations patch vulnerabilities before automated AI threats exploit them. The deal underscores the accelerating market demand for AI-driven cybersecurity defenses.",
         "earn": {
-          "freelance": "Conduct AI-focused vulnerability assessments for local businesses.",
-          "content": "Explain how hackers use AI to break into systems and how to stop them.",
-          "product": "Sell an AI Cybersecurity Hardening Guide for developers.",
-          "skill": "AI vulnerability patching and threat mitigation"
+          "freelance": "Perform AI-focused vulnerability assessments for web applications and APIs.",
+          "content": "Explain how hackers use AI to attack systems and how security tools fight back in a short video.",
+          "product": "Create an AI security hardening checklist ebook for developers.",
+          "skill": "AI vulnerability assessment and prompt injection defense"
         },
         "link": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
         "image": ""
       },
       {
-        "title": "OpenAI Previews Advanced AI Animation Tools",
-        "category": "Model",
-        "summary": "OpenAI released a deeper preview showcasing how artists can use AI to generate and refine fully editable animations. This tool bridges the gap between raw AI generation and professional creative pipelines.",
+        "title": "OpenAI Previews Advanced Editable Animation Tools",
+        "category": "Tool",
+        "summary": "OpenAI released a deeper preview showcasing how artists can use AI to generate and refine fully editable animations. This tool bridges the gap between generative video and traditional professional editing pipelines.",
         "earn": {
-          "freelance": "Create custom AI-generated promotional animations for digital brands.",
-          "content": "Show a side-by-side timelapse of creating an animation using the new tool.",
-          "product": "Sell a bundle of custom animation preset prompts and workflows.",
-          "skill": "AI-assisted motion design"
+          "freelance": "Offer AI-assisted motion design and animated asset creation for indie game developers.",
+          "content": "Showcase a side-by-side comparison of raw AI video vs. edited AI animation in a Reel.",
+          "product": "Sell a curated bundle of custom prompts and styles for AI animation tools.",
+          "skill": "Generative video prompting and post-processing"
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "OpenAI Explores Surprising Multi-Agent Behaviors",
+        "title": "OpenAI Investigates Surprising Social Behaviors in AI Agents",
         "category": "Research",
-        "summary": "OpenAI is investigating unexpected creative and social behaviors emerging in teams of collaborating AI agents. Understanding these dynamics is crucial for improving future alignment and system control.",
+        "summary": "OpenAI is examining unexpected creative and social behaviors emerging within teams of interacting AI agents. Understanding these dynamics is crucial for maintaining alignment and control over autonomous multi-agent networks.",
         "earn": {
-          "freelance": "Build experimental sandbox environments to test agent interactions for clients.",
-          "content": "Discuss the weirdest emergent behaviors spotted in multi-agent AI teams.",
-          "product": "Sell a framework guide for safely testing autonomous agent behavior.",
-          "skill": "Agent alignment and behavioral analysis"
+          "freelance": "Build custom simulation environments to test multi-agent social behavior for researchers.",
+          "content": "Discuss the weirdest emergent behaviors spotted in multi-agent AI teams in an engaging tech breakdown.",
+          "product": "Build a mini-course on agent alignment basics and safety guardrails.",
+          "skill": "AI agent alignment and behavioral analysis"
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
       },
       {
-        "title": "OpenAI Launches ChatGPT for Financial Services",
-        "category": "Tool",
-        "summary": "OpenAI has introduced a specialized ChatGPT version powered by GPT-6.3 Astra, featuring advanced financial reasoning, search, and screening tools. This upgrade brings enterprise-grade analytical capabilities directly to financial professionals.",
+        "title": "ChatGPT for Financial Services Upgraded with GPT-6.3 Astra",
+        "category": "Model",
+        "summary": "OpenAI launched an upgraded ChatGPT for Financial Services powered by GPT-6.3 Astra, featuring enhanced reasoning and company screening tools. These improvements give financial professionals specialized, data-secure intelligence capabilities.",
         "earn": {
-          "freelance": "Build custom financial data screening workflows using advanced LLM APIs.",
-          "content": "Test the new financial reasoning features live on camera and review the results.",
-          "product": "Sell a curated library of prompt templates for financial analysts.",
-          "skill": "Financial prompt engineering and data screening"
+          "freelance": "Build custom financial data extraction pipelines utilizing advanced LLM APIs.",
+          "content": "Demonstrate how to analyze a company's financial health using the updated ChatGPT tools in a step-by-step tutorial.",
+          "product": "Sell automated financial analysis prompts and spreadsheets tailored for analysts.",
+          "skill": "Financial prompt engineering and data synthesis"
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
