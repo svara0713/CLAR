@@ -2,7 +2,7 @@ name: CLAR
 
 on:
   schedule:
-    - cron: '15 1 * * *' # 6:45 AM IST every day
+    - cron: '7 0 * * *' # 6:45 AM IST every day
   workflow_dispatch: # Allows manual test run anytime
 
 jobs:
