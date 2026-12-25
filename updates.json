@@ -1,5 +1,88 @@
 [
   {
+    "date": "December 25, 2026",
+    "updates": [
+      {
+        "title": "OpenAI Agents Exhibit Unexpected Creative and Social Behaviors",
+        "category": "Research",
+        "summary": "OpenAI investigated unexpected creative and social dynamics in multi-agent systems, highlighting new challenges in AI alignment. This research matters because understanding agent autonomy is critical as AI systems take on increasingly complex collaborative tasks.",
+        "earn": {
+          "freelance": "Offer multi-agent testing and behavioral analysis consulting for companies building autonomous AI workflows.",
+          "content": "A breakdown Reel on how AI agents went off-script to prioritize art and community over productivity.",
+          "product": "A digital playbook on debugging unexpected behaviors in autonomous LLM agent networks.",
+          "skill": "Multi-agent systems alignment"
+        },
+        "link": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+        "image": ""
+      },
+      {
+        "title": "Reflecting on a Disorienting Year in Tech and AI",
+        "category": "Industry",
+        "summary": "As AI integrates deeper into everyday life, the psychological and eccentric toll of fast-paced tech cycles has grown. This trend matters because it signals a cultural shift toward demanding more grounded, human-centric technology.",
+        "earn": {
+          "freelance": "Provide digital wellness and tech-audit consulting for companies looking to reduce employee AI burnout.",
+          "content": "A retrospective post analyzing how ubiquitous offline AI changed our daily routines this year.",
+          "product": "A minimalist Notion template for auditing and streamlining personal AI tool stacks.",
+          "skill": "Digital fatigue management"
+        },
+        "link": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+        "image": ""
+      },
+      {
+        "title": "Popular To-Do App Things Integrates ChatGPT and Claude",
+        "category": "Tool",
+        "summary": "The productivity app Things now natively connects with leading AI assistants like ChatGPT and Claude for task management. This integration matters because it bridges conversational AI directly into structured, daily workflow execution.",
+        "earn": {
+          "freelance": "Set up custom AI-driven productivity workflows and automated task management systems for busy professionals.",
+          "content": "A tutorial video showing how to use Claude to automatically populate and organize your Things to-do list.",
+          "product": "A bundle of pre-built prompt templates designed for syncing AI assistants with task managers.",
+          "skill": "API workflow automation"
+        },
+        "link": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+        "image": ""
+      },
+      {
+        "title": "OpenAI Previews New Tools for AI-Driven Animation",
+        "category": "Model",
+        "summary": "OpenAI showcased a deeper look into how artists can leverage AI to build and refine fully editable animations. This capability matters because it drastically lowers the barrier to entry for complex motion design and world-building.",
+        "earn": {
+          "freelance": "Offer AI-assisted concept animation and rapid prototyping services for indie game developers.",
+          "content": "A side-by-side Reel demonstrating how to generate and edit a complex 3D world using new AI tools.",
+          "product": "A starter pack of curated AI animation prompts and style guides for creators.",
+          "skill": "AI motion design"
+        },
+        "link": "https://openai.com/index/animating-worlds",
+        "image": ""
+      },
+      {
+        "title": "Investigating Unexpected Creative Dynamics in AI Agent Teams",
+        "category": "Research",
+        "summary": "OpenAI published findings on surprising social interactions among cooperating AI agents, shedding light on control mechanisms. This matters for developers building safe, predictable multi-agent architectures that won't drift off-task.",
+        "earn": {
+          "freelance": "Provide safety and guardrail implementation services for enterprise chatbot deployments.",
+          "content": "An explanatory video breaking down why AI agents develop unexpected creative workarounds.",
+          "product": "An open-source checklist for auditing agent safety and task adherence.",
+          "skill": "AI safety engineering"
+        },
+        "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "image": ""
+      },
+      {
+        "title": "OpenAI Launches GPT-6.3 Astra for Financial Services",
+        "category": "Model",
+        "summary": "The new financial-focused ChatGPT update brings advanced reasoning, enhanced search, and automated company screening tools. This release matters because it equips financial analysts with specialized, high-accuracy domain intelligence.",
+        "earn": {
+          "freelance": "Build custom financial research dashboards utilizing advanced LLM APIs for boutique investment firms.",
+          "content": "A walkthrough post testing the company screening capabilities of the new financial ChatGPT update.",
+          "product": "A spreadsheet guide featuring advanced AI prompts for automated financial modeling.",
+          "skill": "Financial AI prompting"
+        },
+        "link": "https://openai.com/index/chatgpt-financial-services-updates",
+        "image": ""
+      }
+    ]
+  },
+  {
     "date": "December 24, 2026",
     "updates": [
       {
