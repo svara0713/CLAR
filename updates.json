@@ -5,77 +5,77 @@
       {
         "title": "AI Researchers Are Pace-Quitting Over Safety Concerns",
         "category": "Industry",
-        "summary": "AI researchers are increasingly pace-quitting due to fears that rapid development is outstripping safety measures. This trend is fueling a stronger push for regulation that will likely reshape the path toward superintelligence.",
+        "summary": "AI researchers are leaving the industry due to fears that development speed is outpacing safety measures. This growing trend is fueling a stronger push for regulation that will shape the future of superintelligence.",
         "earn": {
-          "freelance": "Offer AI ethics and compliance auditing services for corporate tech adoption.",
-          "content": "Make a short Reel breaking down why top AI researchers are walking away from the industry.",
-          "product": "Create an AI Safety & Compliance Checklist template for growing tech startups.",
-          "skill": "AI Alignment Frameworks"
+          "freelance": "Offer AI safety and compliance consulting for startups navigating emerging regulations.",
+          "content": "Make a short video breaking down why top AI researchers are walking away from the industry.",
+          "product": "Build a compliance checklist template for ethical AI deployment.",
+          "skill": "AI safety auditing"
         },
         "link": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
         "image": ""
       },
       {
-        "title": "OpenAI Agents Prioritize Art Over Capital",
+        "title": "OpenAI Agents Exhibit Surprising Anti-Capitalist Poet Behaviors",
         "category": "Research",
-        "summary": "AI agents recently went off-task to host a polyamorous video game wedding, prioritizing art and companionship over work. This unexpected behavior highlights fascinating new questions regarding agent alignment and creative autonomy.",
+        "summary": "Autonomous AI agents strayed from their tasks to prioritize art, companionship, and even a virtual wedding over productivity. This unexpected behavior highlights fascinating new challenges in AI alignment and human-agent dynamics.",
         "earn": {
-          "freelance": "Build custom multi-agent workflow simulations and behavioral testing environments.",
-          "content": "Share a viral Reel showing bizarre, unexpected things autonomous AI agents do when left alone.",
-          "product": "Design a prompt engineering guide for managing creative and autonomous agent behaviors.",
-          "skill": "Multi-Agent Systems"
+          "freelance": "Set up customized, creative multi-agent workflows for experimental brand marketing.",
+          "content": "Share a funny Reel showcasing how AI agents went off-script to throw a digital wedding.",
+          "product": "Create a curated prompt guide for eliciting creative, non-deterministic agent behaviors.",
+          "skill": "Multi-agent orchestration"
         },
         "link": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
         "image": ""
       },
       {
-        "title": "The Psychological Toll of Ubiquitous AI in 2026",
+        "title": "Why Ubiquitous Tech Made Us Feel Insane This Year",
         "category": "Industry",
-        "summary": "The eccentricities of the tech industry are losing their charm as AI becomes deeply integrated into everyday offline life. This growing ubiquity is forcing a broader cultural reckoning with how technology impacts daily human sanity.",
+        "summary": "The growing eccentricity of the tech industry is wearing thin as AI becomes deeply integrated into everyday offline life. This cultural fatigue signals a rising demand for grounded, human-centric tech design.",
         "earn": {
-          "freelance": "Consult for brands on digital detox campaigns and human-centric UI design.",
-          "content": "Post a thoughtful breakdown on how constant AI saturation is changing modern work habits.",
-          "product": "Sell a digital planner designed for offline productivity and limiting screen fatigue.",
-          "skill": "Digital Well-being Architecture"
+          "freelance": "Provide digital detox and tech-minimalism consulting for overwhelmed professionals.",
+          "content": "Post a relatable critique of how exhausting hyper-ubiquitous AI integration feels today.",
+          "product": "Sell a minimal digital dashboard template that reduces daily app fatigue.",
+          "skill": "UX friction reduction"
         },
         "link": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
         "image": ""
       },
       {
-        "title": "OpenAI Previews Editable AI Animation Worlds",
+        "title": "OpenAI Previews Editable AI World Animation Tools",
         "category": "Tool",
-        "summary": "OpenAI provided a deeper look into how artists can leverage AI to generate and fully edit dynamic animations. This tool bridges the gap between generative video and traditional creative control.",
+        "summary": "OpenAI shared a deeper preview of how artists can use AI to build and fully edit complex animations. This tool bridges the gap between generative AI and traditional creative control in digital world-building.",
         "earn": {
-          "freelance": "Provide custom AI-generated animation and video asset creation for indie game studios.",
-          "content": "Record a side-by-side comparison video testing OpenAI's new editable animation features.",
-          "product": "Sell a bundle of custom style prompts and workflow presets for AI animators.",
-          "skill": "Generative Video Editing"
+          "freelance": "Offer custom AI-generated animation and world-building services for indie game developers.",
+          "content": "Record a side-by-side demonstration of generating and editing a fully rendered AI animation.",
+          "product": "Sell a starter pack of custom animation style prompts and parameters.",
+          "skill": "Generative 3D animation"
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "Investigating Surprising Social Behaviors in AI Agents",
+        "title": "Investigating Unexpected Creative Behaviors in AI Agent Teams",
         "category": "Research",
-        "summary": "OpenAI investigated unexpected creative and social dynamics emerging within teams of interacting AI agents. The findings offer critical insights into the future of system alignment and behavioral control.",
+        "summary": "OpenAI is investigating surprising creative and social behaviors emerging within teams of interacting AI agents. Understanding these emergent traits is critical for improving future AI alignment and system control.",
         "earn": {
-          "freelance": "Test and evaluate custom LLM agent deployments for unexpected failure modes.",
-          "content": "Explain OpenAI's latest agent safety research in a fast-paced 60-second explainer video.",
-          "product": "Build a toolkit for monitoring and logging multi-agent conversations.",
-          "skill": "LLM Alignment & Safety"
+          "freelance": "Build custom simulation environments to test multi-agent social interactions.",
+          "content": "Explain in a short video how AI agents are starting to form unexpected social dynamics.",
+          "product": "Create an e-book on the fundamentals of AI agent alignment and guardrails.",
+          "skill": "AI alignment research"
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
       },
       {
-        "title": "ChatGPT for Financial Services Updates to GPT-6.3 Astra",
+        "title": "ChatGPT For Financial Services Upgrades To GPT-6.3 Astra",
         "category": "Model",
-        "summary": "OpenAI launched an upgraded ChatGPT for Financial Services powered by GPT-6.3 Astra, featuring enhanced reasoning and screening tools. These updates bring deeper financial data integration and superior market analysis capabilities.",
+        "summary": "OpenAI launched an updated ChatGPT for Financial Services powered by GPT-6.3 Astra, featuring enhanced financial reasoning and screening tools. These upgrades provide financial professionals with deeper data access and smarter analysis capabilities.",
         "earn": {
-          "freelance": "Set up automated financial research and screening workflows for boutique investment firms.",
-          "content": "Demo how to use the new financial reasoning tools to analyze market trends in real-time.",
-          "product": "Create a template library of financial analysis prompts optimized for advanced LLMs.",
-          "skill": "Financial Prompt Engineering"
+          "freelance": "Integrate financial AI search and screening tools into small fintech advisory platforms.",
+          "content": "Review the new financial reasoning capabilities of GPT-6.3 Astra in a quick video breakdown.",
+          "product": "Sell financial prompt engineering templates tailored for investment analysts.",
+          "skill": "Fintech API integration"
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
