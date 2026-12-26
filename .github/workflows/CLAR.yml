@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '7 0 * * *' # 6:45 AM IST every day
   workflow_dispatch: # Allows manual test run anytime
-      concurrency:
+concurrency: 
      group: CLAR-update
      cancel-in-progress: false 
 jobs:
