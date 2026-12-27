@@ -1207,7 +1207,20 @@
     function normalizeItems(raw) {
       let list = [];
       if (Array.isArray(raw)) {
-        list = raw;
+        // Flatten array of day objects: [{ date, updates: [...] }, ...]
+        const flattened = [];
+        raw.forEach((entry) => {
+          if (entry && Array.isArray(entry.updates)) {
+            entry.updates.forEach((u) => {
+              if (u && typeof u === 'object') {
+                flattened.push({ ...u, date: u.date || entry.date || '' });
+              }
+            });
+          } else if (entry && typeof entry === 'object') {
+            flattened.push(entry);
+          }
+        });
+        list = flattened;
       } else if (raw && typeof raw === 'object') {
         list = raw.items || raw.updates || raw.news || raw.articles || raw.data || raw.briefs || [];
         if (!Array.isArray(list) || list.length === 0) {
@@ -1309,7 +1322,9 @@
         const normalized = normalizeItems(data);
         const hasRealContent = normalized.some((it) => it.title !== 'AI Update' || it.summary);
         allNewsItems = normalized.length > 0 && hasRealContent ? normalized : FALLBACK_ITEMS;
-        if (data && data.date) {
+        if (Array.isArray(data) && data.length > 0 && data[0].date) {
+          document.getElementById('hub-date').textContent = data[0].date;
+        } else if (data && data.date) {
           document.getElementById('hub-date').textContent = data.date;
         }
       } catch (err) {
