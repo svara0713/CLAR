@@ -71,7 +71,7 @@ Articles:
 
 Return ONLY valid JSON. No markdown fences, no extra text.
 """
-    models_to_try = ["gemini-2.5-flash-lite"]
+    models_to_try = ["gemini-3.5-flash-lite"]
     response = None
     last_error = None
 
