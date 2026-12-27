@@ -1004,6 +1004,40 @@
       Product: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=80'
     };
 
+    const CATEGORY_IMAGE_POOLS = {
+      Industry: [
+        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=900&q=80'
+      ],
+      Research: [
+        'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=900&q=80'
+      ],
+      Tool: [
+        'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80'
+      ],
+      Model: [
+        'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80'
+      ],
+      Product: [
+        'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80'
+      ]
+    };
+
     const FALLBACK_ITEMS = [
       {
         id: 'clar-01',
@@ -1194,17 +1228,89 @@
 
     // ==================== DATA LOADING ====================
     function normalizeItems(raw) {
-      const list = Array.isArray(raw) ? raw : (raw && (raw.items || raw.updates || raw.news)) || [];
+      let list = [];
+      if (Array.isArray(raw)) {
+        list = raw;
+      } else if (raw && typeof raw === 'object') {
+        list = raw.items || raw.updates || raw.news || raw.articles || raw.data || raw.briefs || [];
+        if (!Array.isArray(list) || list.length === 0) {
+          // Handle objects keyed by date or category (e.g. { "2026-12-27": [...] } or { Industry: [...] })
+          const nested = [];
+          Object.entries(raw).forEach(([k, v]) => {
+            if (Array.isArray(v)) {
+              v.forEach((entry) => {
+                if (entry && typeof entry === 'object') {
+                  nested.push({ ...entry, category: entry.category || entry.type || entry.tag || k });
+                }
+              });
+            }
+          });
+          if (nested.length > 0) list = nested;
+        }
+      }
+
+      const categoryCounters = {};
+
       return list.map((item, i) => {
-        const category = item.category || 'Industry';
+        const rawCat = item.category || item.type || item.tag || item.topic || 'Industry';
+        const matchedKey = Object.keys(CATEGORY_IMAGE_POOLS).find(
+          (k) => k.toLowerCase() === String(rawCat).trim().toLowerCase()
+        );
+        const category = matchedKey || 'Industry';
+
+        const pool = CATEGORY_IMAGE_POOLS[category] || CATEGORY_IMAGE_POOLS.Industry;
+        const cIdx = categoryCounters[category] || 0;
+        categoryCounters[category] = cIdx + 1;
+        const distinctFallbackImg = pool[cIdx % pool.length];
+
+        const rawTitle =
+          item.title ||
+          item.headline ||
+          item.name ||
+          item.subject ||
+          item.heading ||
+          '';
+
+        const rawSummary =
+          item.summary ||
+          item.description ||
+          item.excerpt ||
+          item.content ||
+          item.body ||
+          item.brief ||
+          '';
+
+        const rawUrl =
+          item.url ||
+          item.link ||
+          item.source_url ||
+          item.sourceUrl ||
+          '#';
+
+        const rawImage =
+          item.image ||
+          item.image_url ||
+          item.imageUrl ||
+          item.img ||
+          item.thumbnail ||
+          item.cover ||
+          distinctFallbackImg;
+
+        const rawAngles =
+          item.earnAngles ||
+          item.earn_angles ||
+          item.angles ||
+          item.monetization ||
+          [];
+
         return {
           id: item.id || `item-${i}`,
           category,
-          title: item.title || item.headline || 'Untitled Brief',
-          summary: item.summary || item.description || '',
-          url: item.url || item.link || '#',
-          image: item.image || FALLBACK_IMAGES[category] || FALLBACK_IMAGES.Industry,
-          earnAngles: Array.isArray(item.earnAngles) ? item.earnAngles : (Array.isArray(item.earn_angles) ? item.earn_angles : [])
+          title: rawTitle || 'AI Update',
+          summary: rawSummary,
+          url: rawUrl,
+          image: rawImage,
+          earnAngles: Array.isArray(rawAngles) ? rawAngles : []
         };
       });
     }
@@ -1215,7 +1321,8 @@
         if (!res.ok) throw new Error('Network error');
         const data = await res.json();
         const normalized = normalizeItems(data);
-        allNewsItems = normalized.length > 0 ? normalized : FALLBACK_ITEMS;
+        const hasRealContent = normalized.some((it) => it.title !== 'AI Update' || it.summary);
+        allNewsItems = normalized.length > 0 && hasRealContent ? normalized : FALLBACK_ITEMS;
         if (data && data.date) {
           document.getElementById('hub-date').textContent = data.date;
         }
@@ -1822,4 +1929,3 @@
   </script>
 </body>
 </html>
-      
