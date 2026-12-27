@@ -70,10 +70,26 @@ Articles:
 
 Return ONLY valid JSON. No markdown fences, no extra text.
 """
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt
-    )
+    models_to_try = ["gemini-2.5-flash-lite", "gemini-2.5-flash"]
+    response = None
+    last_error = None
+
+    for model_name in models_to_try:
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt
+                )
+                break
+            except Exception as e:
+                last_error = e
+                time.sleep(2 * (attempt + 1))
+        if response is not None:
+            break
+
+    if response is None:
+        raise last_error    
     text = response.text.strip().removeprefix("```json").removesuffix("```").strip()
     return json.loads(text)
 
