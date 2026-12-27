@@ -1303,8 +1303,8 @@
 
     async function loadNewsData() {
       try {
-        const res = await fetch('./updates.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error('Network error');
+        const res = await fetch('./updates.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         const normalized = normalizeItems(data);
         const hasRealContent = normalized.some((it) => it.title !== 'AI Update' || it.summary);
@@ -1314,6 +1314,7 @@
         }
       } catch (err) {
         allNewsItems = FALLBACK_ITEMS;
+        document.getElementById('hub-date').textContent = 'Preview Mode (sample data)';
       }
       document.getElementById('hub-total-count').textContent = `${allNewsItems.length} briefs ready`;
       renderHubGrid();
