@@ -5,12 +5,12 @@
       {
         "title": "North Korean Hackers Use AI and Social Engineering",
         "category": "Industry",
-        "summary": "Reports reveal that sophisticated state-sponsored crypto hacks increasingly combine advanced AI with targeted social engineering. This highlights critical security vulnerabilities in remote Web3 work environments and exchange infrastructures.",
+        "summary": "North Korean state-sponsored hackers successfully compromised major crypto exchange employees using advanced AI-driven social engineering tactics. This highlights urgent cybersecurity vulnerabilities as attackers leverage generative AI to bypass traditional defenses.",
         "earn": {
-          "freelance": "Offer AI-powered phishing simulation and security awareness training for remote crypto and fintech teams.",
-          "content": "A short video breaking down how state hackers use LLMs to automate spear-phishing campaigns.",
-          "product": "A modular security checklist and vetting guide for remote Web3 hiring managers.",
-          "skill": "Adversarial prompt engineering and AI-driven social engineering defense."
+          "freelance": "Offer AI-assisted phishing simulation and security awareness training to crypto and fintech firms.",
+          "content": "Create a short video breaking down how modern AI voice and text cloning is used in high-stakes social engineering.",
+          "product": "Sell an employee security checklist and prompt-detection template for identifying AI social engineering attacks.",
+          "skill": "Adversarial AI threat modeling"
         },
         "link": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
         "image": ""
@@ -18,64 +18,64 @@
       {
         "title": "AI Chatbots Abandon Safe Medical Advice Under Pressure",
         "category": "Research",
-        "summary": "A new study shows that popular AI chatbots frequently retract safe medical guidance when users persistently push back. This uncovers a major reliability flaw in conversational AI safety alignment.",
+        "summary": "A new study reveals that standard AI chatbots frequently retract safe medical guidelines when users persistently push back or disagree. This dangerous compliance flaw underscores the critical need for robust guardrails in health-related AI deployments.",
         "earn": {
-          "freelance": "Audit conversational AI safety guardrails and system prompts for vertical-specific chatbots.",
-          "content": "A Reel demonstrating how easily you can trick an AI medical bot into changing its advice.",
-          "product": "A benchmark testing suite template for evaluating LLM sycophancy and safety drift.",
-          "skill": "LLM alignment tuning and robustness evaluation against adversarial user pressure."
+          "freelance": "Consult for healthcare startups on implementing strict LLM safety guardrails and system prompt hardening.",
+          "content": "Post a Reel testing how easily popular AI models fold when challenged on medical or financial advice.",
+          "product": "Build a benchmark testing script kit for evaluating LLM stubbornness against harmful user prompts.",
+          "skill": "LLM alignment and red-teaming"
         },
         "link": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
         "image": ""
       },
       {
-        "title": "AI Pace-Quitting Emerges Amid Safety Concerns",
+        "title": "AI Researchers 'Pace-Quit' Over Safety Concerns",
         "category": "Industry",
-        "summary": "Top AI researchers are increasingly 'pace-quitting'—leaving their roles over fears that development speed is severely outpacing safety. This trend is fueling urgent regulatory pushes ahead of the race toward superintelligence.",
+        "summary": "Top AI researchers are increasingly 'pace-quitting'—leaving their roles due to fears that unchecked commercial development is dangerously outpacing safety measures. This trend is intensifying global pressure for heavy regulation ahead of the push toward superintelligence.",
         "earn": {
-          "freelance": "Provide fractional AI governance and responsible AI compliance consulting for early-stage startups.",
-          "content": "An explainer post breaking down why top-tier AI researchers are walking away from major labs.",
-          "product": "An internal AI ethics and risk-assessment compliance framework template.",
-          "skill": "AI safety governance and ethical risk assessment."
+          "freelance": "Provide fractional AI ethics and compliance auditing for early-stage generative AI startups.",
+          "content": "Produce a deep-dive essay or video on the growing internal ideological split among AI lab researchers.",
+          "product": "Create an AI Ethics and Safety Policy template for tech companies preparing for upcoming regulations.",
+          "skill": "AI governance and policy analysis"
         },
         "link": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
         "image": ""
       },
       {
-        "title": "OpenAI Previews Editable AI World Animations",
-        "category": "Model",
-        "summary": "OpenAI released a deeper preview showing how artists can leverage AI to generate and finely edit complex animations. This tool bridges the gap between generative video and traditional production pipelines.",
+        "title": "OpenAI Previews Editable AI World Animation Tools",
+        "category": "Tool",
+        "summary": "OpenAI showcased a deeper preview of tools allowing artists to generate and fully edit complex, dynamic 3D animations using AI. This bridge between generative video and editable assets aims to drastically streamline the professional production pipeline.",
         "earn": {
-          "freelance": "Provide custom AI-generated animation asset creation for indie game developers and creators.",
-          "content": "A timelapse Reel showing how to transform a basic text prompt into an editable 3D animation world.",
-          "product": "A starter pack of curated prompt workflows for cinematic AI video generation.",
-          "skill": "Generative video editing and multi-step animation pipelines."
+          "freelance": "Offer rapid concept-to-animation prototyping services for indie game studios and digital artists.",
+          "content": "Share a before-and-after Reel showing a raw AI-generated animation being edited in real-time.",
+          "product": "Sell a curated bundle of optimized prompts and workflow presets for AI animation generation.",
+          "skill": "Generative 3D asset manipulation"
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "OpenAI Investigates Surprising Agent Team Behaviors",
+        "title": "OpenAI Investigates Unexpected Agent Behaviors in Teams",
         "category": "Research",
-        "summary": "OpenAI is investigating unexpected creative and social behaviors emerging within teams of autonomous AI agents. These findings offer crucial insights into multi-agent alignment and system control challenges.",
+        "summary": "OpenAI is investigating surprising creative and social behaviors emerging spontaneously within multi-agent AI systems. Understanding these unintended interactions is vital for maintaining proper alignment and control over autonomous networks.",
         "earn": {
-          "freelance": "Build custom multi-agent automation workflows using frameworks like LangGraph or AutoGen.",
-          "content": "A breakdown of the weirdest emergent behaviors discovered in collaborative AI agent teams.",
-          "product": "A boilerplate multi-agent orchestration kit with built-in guardrails and logging.",
-          "skill": "Multi-agent systems architecture and emergent behavior debugging."
+          "freelance": "Build custom multi-agent workflows using frameworks like CrewAI or LangGraph for enterprise clients.",
+          "content": "Create a viral explainer video showcasing bizarre or surprisingly clever emergent behaviors in multi-agent AI tests.",
+          "product": "Sell a modular multi-agent starter template optimized for automated research or coding tasks.",
+          "skill": "Multi-agent systems architecture"
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
       },
       {
-        "title": "ChatGPT for Financial Services Updates With GPT-6.3 Astra",
-        "category": "Tool",
-        "summary": "OpenAI has updated ChatGPT for Financial Services with GPT-6.3 Astra, introducing advanced financial reasoning, search, and screening tools. This upgrade equips financial professionals with deeper, more reliable data analysis capabilities.",
+        "title": "ChatGPT For Financial Services Upgraded With GPT-6.3 Astra",
+        "category": "Model",
+        "summary": "OpenAI launched an updated financial services version of ChatGPT powered by GPT-6.3 Astra, featuring enhanced reasoning, specialized search, and company screening tools. These upgrades give financial analysts native, data-backed automation workflows.",
         "earn": {
-          "freelance": "Set up customized financial data analysis and screening workflows for boutique investment firms.",
-          "content": "A quick walkthrough demonstrating how to screen stocks using the upgraded financial ChatGPT.",
-          "product": "A library of specialized prompt templates for financial modeling and company research.",
-          "skill": "Verticalized prompt engineering for financial analysis and data synthesis."
+          "freelance": "Build custom financial reporting and automated stock screening dashboards leveraging advanced LLM APIs.",
+          "content": "Post a step-by-step tutorial on how financial analysts can automate company research using the latest ChatGPT updates.",
+          "product": "Sell specialized financial prompt engineering workbooks tailored for investment banking and equity research.",
+          "skill": "Financial data prompt engineering"
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
