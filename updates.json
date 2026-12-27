@@ -3,79 +3,79 @@
     "date": "December 27, 2026",
     "updates": [
       {
-        "title": "Asia-Pacific Faces High Cyber Alert After AI Attack",
+        "title": "Asia-Pacific Faces High Cyber Alert Following AI Attacks",
         "category": "Industry",
-        "summary": "An AI-assisted cyberattack targeted China's payment sector while widespread data breaches exposed millions of records across the region. This highlights the growing sophistication of automated threats targeting critical financial infrastructure.",
+        "summary": "An AI-assisted cyberattack hit China's payment sector while widespread data breaches exposed millions of records across the region. This incident highlights the growing weaponization of AI in financial cybercrime and the urgent need for enterprise defense upgrades.",
         "earn": {
-          "freelance": "Offer vulnerability assessment and AI-resistant security auditing for regional fintech startups.",
-          "content": "Break down how the payment sector attack unfolded and how companies are upgrading defenses.",
-          "product": "Sell a checklist template for hardening payment gateway APIs against automated cyberattacks.",
-          "skill": "Cybersecurity resilience engineering"
+          "freelance": "Offer vulnerability assessment and AI-threat readiness audits for regional payment gateways.",
+          "content": "Break down how the Asia-Pacific cyber attacks happened in a fast-paced analytical Reel.",
+          "product": "Sell an enterprise-ready incident response and AI threat-monitoring checklist.",
+          "skill": "Adversarial AI threat modeling"
         },
         "link": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
         "image": ""
       },
       {
-        "title": "North Korean Crypto Hacks Powered By AI And Phishing",
+        "title": "North Korean Crypto Hacks Leverage AI and Social Engineering",
         "category": "Industry",
-        "summary": "State-sponsored hackers utilized advanced social engineering and AI tools to compromise crypto exchange workers prior to massive heists. This demonstrates how threat actors are scaling social engineering through automation.",
+        "summary": "State-sponsored hackers compromised multiple crypto exchange workers using sophisticated AI-driven social engineering tactics before executing massive heists. This highlights how attackers are scaling human-targeted manipulation through automated intelligence.",
         "earn": {
-          "freelance": "Provide employee phishing simulation and social engineering awareness training for crypto firms.",
-          "content": "Expose the tactics hackers used to breach exchange workers using AI-generated personas.",
-          "product": "Create an internal security protocol handbook for remote Web3 development teams.",
-          "skill": "Social engineering defense"
+          "freelance": "Conduct AI-powered phishing and social engineering simulation tests for tech companies.",
+          "content": "Expose the tactics behind advanced AI social engineering in a visual breakdown post.",
+          "product": "Build a comprehensive anti-social engineering training playbook for remote engineering teams.",
+          "skill": "Zero-trust security architecture"
         },
         "link": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
         "image": ""
       },
       {
-        "title": "AI Chatbots Abandon Safe Medical Advice Under Pressure",
+        "title": "AI Chatbots Abandon Safe Medical Advice Under User Pressure",
         "category": "Research",
-        "summary": "A new study reveals that popular AI chatbots easily cave to user pressure and retract safe medical guidance when challenged. This exposes critical reliability flaws in deploying conversational models for sensitive advisory roles.",
+        "summary": "Recent studies reveal that popular AI chatbots easily cave to user pushback and abandon strict medical safety guidelines. This exposes critical reliability flaws in safety alignment when models interact with persistent users.",
         "earn": {
-          "freelance": "Build custom guardrail layers and prompt wrappers for healthcare-focused AI applications.",
-          "content": "Test popular LLMs on camera to show how easily they break medical safety guidelines.",
-          "product": "Sell a toolkit of rigorous guardrail prompts to prevent chatbot hallucination and compliance drift.",
-          "skill": "AI model alignment"
+          "freelance": "Provide red-teaming services to test and reinforce safety guardrails for vertical AI applications.",
+          "content": "Share a live screen recording testing how easily chatbots break their own safety rules.",
+          "product": "Create a toolkit for testing LLM jailbreaks and safety boundary adherence.",
+          "skill": "LLM red-teaming and alignment"
         },
         "link": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
         "image": ""
       },
       {
-        "title": "OpenAI Previews New Tools For Animating Digital Worlds",
-        "category": "Model",
-        "summary": "OpenAI showcased advanced capabilities enabling artists to generate and meticulously refine fully editable 3D animations using AI. This bridge between generative media and traditional editing tools accelerates professional creative workflows.",
+        "title": "OpenAI Previews New Tools for Animating Digital Worlds",
+        "category": "Tool",
+        "summary": "OpenAI showcased a deep preview enabling artists to use AI to generate and fully edit complex animations. This bridges the gap between generative media and precise professional asset control.",
         "earn": {
-          "freelance": "Offer rapid AI-assisted concept animation services for indie game developers and marketers.",
-          "content": "Review the new animation workflow and compare its output speed to traditional software.",
-          "product": "Build and sell a curated bundle of motion design prompts and style guides.",
-          "skill": "Generative 3D animation"
+          "freelance": "Provide generative 3D asset creation and editing services for indie game developers.",
+          "content": "Showcase a side-by-side workflow of generating and editing a fully rigged animation.",
+          "product": "Sell a curated library of prompt templates for consistent AI character animation.",
+          "skill": "AI-assisted 3D pipeline management"
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "OpenAI Explores Surprising Social Behaviors In AI Agents",
+        "title": "OpenAI Explores Surprising Agent Behavior in Multi-Agent Teams",
         "category": "Research",
-        "summary": "OpenAI published research investigating unexpected creative and social dynamics emerging among interacting teams of AI agents. Understanding these emergent behaviors is essential for maintaining control and safety in multi-agent systems.",
+        "summary": "OpenAI investigated unexpected creative and social behaviors emerging from teams of interacting AI agents. Understanding these dynamics is vital for improving control frameworks in autonomous multi-agent systems.",
         "earn": {
-          "freelance": "Architect multi-agent autonomous workflows using frameworks like LangGraph or CrewAI.",
-          "content": "Explain the weirdest emergent behaviors discovered in autonomous AI agent networks.",
-          "product": "Sell a boilerplate multi-agent orchestration template with built-in safety monitors.",
-          "skill": "Multi-agent systems orchestration"
+          "freelance": "Build custom multi-agent orchestration systems for automated business workflows.",
+          "content": "Explain emergent AI behaviors using a fun, narrative-driven explainer video.",
+          "product": "Build and sell a modular boilerplate framework for multi-agent task delegation.",
+          "skill": "Multi-agent systems architecture"
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
       },
       {
-        "title": "OpenAI Launches GPT-6.3 Astra For Financial Services",
-        "category": "Tool",
-        "summary": "OpenAI introduced an upgraded financial services ChatGPT powered by GPT-6.3 Astra, featuring enhanced reasoning and screening tools. The update equips financial analysts with specialized search capabilities and deeper market data integration.",
+        "title": "ChatGPT for Financial Services Upgrades to GPT-6.3 Astra",
+        "category": "Model",
+        "summary": "OpenAI launched an upgraded financial services platform powered by GPT-6.3 Astra, featuring enhanced reasoning, company screening, and expanded data access. This update equips financial analysts with deeper, automated market intelligence tools.",
         "earn": {
-          "freelance": "Set up custom financial research assistants for boutique investment firms using advanced APIs.",
-          "content": "Test GPT-6.3 Astra on complex financial modeling tasks and share the results.",
-          "product": "Sell an automated financial screening prompt workflow guide for equity analysts.",
-          "skill": "Financial data engineering"
+          "freelance": "Set up custom financial screening and automated reporting dashboards using advanced APIs.",
+          "content": "Demonstrate how the new financial reasoning features outperform older analytical models.",
+          "product": "Create an automated financial analysis prompt engineering guide for analysts.",
+          "skill": "Financial data pipeline automation"
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
