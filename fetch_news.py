@@ -71,12 +71,12 @@ Articles:
 
 Return ONLY valid JSON. No markdown fences, no extra text.
 """
-    models_to_try = ["gemini-2.5-flash-lite", "gemini-2.5-flash"]
+    models_to_try = ["gemini-2.5-flash-lite", "gemini-2.5-pro"]
     response = None
     last_error = None
 
     for model_name in models_to_try:
-        for attempt in range(3):
+        for attempt in range(4):
             try:
                 response = client.models.generate_content(
                     model=model_name,
@@ -85,7 +85,7 @@ Return ONLY valid JSON. No markdown fences, no extra text.
                 break
             except Exception as e:
                 last_error = e
-                time.sleep(2 * (attempt + 1))
+                time.sleep(5 * (attempt + 1))
         if response is not None:
             break
 
