@@ -1288,7 +1288,7 @@
           '#';
 
         const rawImage =
-          item.image ||
+          (item.image && String(item.image).trim()) ||
           item.image_url ||
           item.imageUrl ||
           item.img ||
@@ -1296,12 +1296,26 @@
           item.cover ||
           distinctFallbackImg;
 
-        const rawAngles =
-          item.earnAngles ||
-          item.earn_angles ||
-          item.angles ||
-          item.monetization ||
-          [];
+        let earnAngles = [];
+        if (item.earn && typeof item.earn === 'object' && !Array.isArray(item.earn)) {
+          const labels = {
+            freelance: 'Freelance',
+            content: 'Content',
+            product: 'Product',
+            skill: 'Skill'
+          };
+          earnAngles = Object.entries(item.earn)
+            .filter(([, v]) => v && String(v).trim())
+            .map(([k, v]) => `${labels[k] || k}: ${v}`);
+        } else {
+          const rawAngles =
+            item.earnAngles ||
+            item.earn_angles ||
+            item.angles ||
+            item.monetization ||
+            [];
+          earnAngles = Array.isArray(rawAngles) ? rawAngles : [];
+        }
 
         return {
           id: item.id || `item-${i}`,
@@ -1310,7 +1324,7 @@
           summary: rawSummary,
           url: rawUrl,
           image: rawImage,
-          earnAngles: Array.isArray(rawAngles) ? rawAngles : []
+          earnAngles
         };
       });
     }
