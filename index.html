@@ -3,910 +3,1823 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CLAR</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>CLAR — Automated AI Brief</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f8f8fa;
-      --surface-hover: #f2f2f6;
-      --border: #e8e8ee;
-      --text: #111114;
-      --muted: #5c5c66;
-      --subtle: #8b8b96;
-      --accent: #111114;
-      --accent-soft: #f0f0f4;
-      --radius: 18px;
+      --surface: #fafafa;
+      --border: #e8e8ec;
+      --border-strong: #d4d4d8;
+      --ink: #111113;
+      --muted: #6e6e77;
+      --subtle: #9a9aa2;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    body {
-      background:
-        radial-gradient(circle at top center, #f4f4f8 0%, #ffffff 42%);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.55;
-      min-height: 100vh;
-      padding: 28px 16px 64px;
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
+    .font-serif-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
     }
 
-    header {
-      margin-bottom: 20px;
-      padding: 0 4px;
+    /* ================= VIEW 1: INTRO FRONT PAGE ================= */
+    #intro-ambient-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--subtle);
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text);
-    }
-
-    .date-row {
+    .intro-rings {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 4px;
-      flex-wrap: wrap;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    .date {
-      font-size: 14px;
-      color: var(--muted);
+    .intro-ring {
+      position: absolute;
+      border-radius: 9999px;
+      border: 1px solid rgba(29, 78, 216, 0.09);
+      animation: ringBreathe 10s ease-in-out infinite;
     }
 
-    /* Controls: Search & Filter Pills */
-    .controls {
-      margin-bottom: 22px;
+    .ring-1 { width: 260px; height: 260px; animation-delay: 0s; }
+    .ring-2 { width: 440px; height: 440px; animation-delay: -3s; border-color: rgba(37, 99, 235, 0.065); }
+    .ring-3 { width: 640px; height: 640px; animation-delay: -6s; border-color: rgba(59, 130, 246, 0.04); }
+
+    @keyframes ringBreathe {
+      0%, 100% { transform: scale(0.95); opacity: 0.5; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    /* Guaranteed 100% visible wordmark with graceful rise */
+    .clar-wordmark {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(4.5rem, 13vw, 9.5rem);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      color: #0f2964;
+      opacity: 1 !important;
+      transform: translateY(0) scale(1);
+      animation: clarRise 0.85s var(--ease-out-expo) both;
+    }
+
+    @keyframes clarRise {
+      0% {
+        opacity: 0.25;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .hairline-draw {
+      width: 140px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(29, 78, 216, 0.45), transparent);
+      margin: 1.5rem auto 1.65rem;
+      transform: scaleX(0);
+      animation: drawLine 1.0s var(--ease-out-expo) 0.2s forwards;
+    }
+
+    @keyframes drawLine {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+
+    .fade-up-soft {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: softFadeUp 0.85s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes softFadeUp {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .enter-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem 2.3rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+      background: #ffffff;
+      border: 1px solid #1d4ed8;
+      border-radius: 9999px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: color 0.38s var(--ease-out-expo), transform 0.38s var(--ease-out-expo), box-shadow 0.38s var(--ease-out-expo);
+    }
+
+    .enter-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #1d4ed8;
+      transform: translateY(102%);
+      transition: transform 0.38s var(--ease-out-expo);
+      z-index: 0;
+    }
+
+    .enter-btn:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -12px rgba(29, 78, 216, 0.38);
+    }
+
+    .enter-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #111113;
+      transform: translateY(102%);
+      transition: transform 0.38s var(--ease-out-expo);
+      z-index: 0;
+    }
+
+    .enter-btn:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -12px rgba(17, 17, 19, 0.28);
+    }
+
+    .enter-btn:hover::before {
+      transform: translateY(0%);
+    }
+
+    .enter-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .enter-arrow {
+      display: inline-block;
+      transition: transform 0.38s var(--ease-out-expo);
+    }
+
+    .enter-btn:hover .enter-arrow {
+      transform: translateX(4px);
+    }
+
+    /* ================= VIEW CROSSFADES ================= */
+    .view-exit {
+      opacity: 0 !important;
+      transform: scale(0.985) !important;
+      transition: opacity 0.36s var(--ease-out-expo), transform 0.36s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .view-enter {
+      animation: viewEnter 0.55s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes viewEnter {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= VIEW 2: ASYMMETRIC BENTO HUB (1fr 1.45fr 1fr) ================= */
+    .bento-hub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .bento-hub-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .bento-hub-grid {
+        grid-template-columns: 1fr 1.45fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .hub-tile {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      height: 245px;
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+      animation: tileSpringIn 0.72s var(--ease-spring) forwards;
+      transition:
+        transform 0.35s var(--ease-out-expo),
+        box-shadow 0.42s var(--ease-out-expo),
+        border-color 0.3s ease;
+    }
+
+    .hub-tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.36) 48%, transparent 68%);
+      transform: translateX(-140%);
+      transition: transform 0.75s var(--ease-out-expo);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hub-tile:hover::before {
+      transform: translateX(140%);
+    }
+
+    .hub-tile:hover {
+      border-color: var(--accent-border);
+      box-shadow: 0 20px 44px -20px rgba(29, 78, 216, 0.24);
+    }
+
+    .hub-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .hub-tile.pulse-lift {
+      transform: scale(1.045) translateY(-6px) !important;
+      box-shadow: 0 28px 60px -18px rgba(17, 17, 19, 0.26) !important;
+      z-index: 10;
+    }
+
+    .hub-tile.sibling-fade {
+      opacity: 0.18 !important;
+      filter: blur(4px);
+      transform: scale(0.96) !important;
+      transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease;
+    }
+
+    /* ================= PURE VISUAL 3D MAGIC BOX OVERLAY (NO TEXT) ================= */
+    #magic-box-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 75;
+      perspective: 1100px;
+    }
+
+    .magic-box-shell {
+      position: fixed;
+      transform-style: preserve-3d;
+      border-radius: 20px;
+      overflow: visible;
+      box-shadow: 0 28px 70px -16px rgba(17, 17, 19, 0.32);
+    }
+
+    .magic-box-base {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(165deg, #1a1a1f 0%, #2d2d34 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .magic-box-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 40%, rgba(147, 197, 253, 0.92), rgba(219, 234, 254, 0.65) 45%, transparent 78%);
+      opacity: 0;
+      transition: opacity 0.32s ease;
+    }
+
+    .magic-box-shell.is-open .magic-box-glow {
+      opacity: 1;
+    }
+
+    .magic-box-lid {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+      backface-visibility: hidden;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.35);
+    }
+
+    .magic-box-shell.is-open .magic-box-lid {
+      transform: rotateX(138deg);
+    }
+
+    .mini-card-fly {
+      position: fixed;
+      width: 112px;
+      height: 76px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e8e8ec;
+      box-shadow: 0 14px 32px -12px rgba(17, 17, 19, 0.22);
+      overflow: hidden;
+      z-index: 78;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.25);
+      opacity: 0;
+      transition: transform 0.56s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease;
+    }
+
+    .mini-card-fly-bar {
+      height: 38px;
+      background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+    }
+
+    .mini-card-fly-lines {
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 5px;
     }
 
-    .search-input {
+    .mini-card-fly-lines span {
+      display: block;
+      height: 4px;
+      border-radius: 99px;
+      background: #d4d4d8;
+    }
+    .mini-card-fly-lines span:last-child {
+      width: 62%;
+      background: #e4e4e7;
+    }
+
+    @media (min-width: 1024px) {
+      .hub-tile {
+        height: 256px;
+      }
+      .hub-tile-center {
+        height: 288px;
+      }
+    }
+
+    @keyframes tileSpringIn {
+      0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ================= FULL-SCREEN BIRDS CANVAS OVERLAY ================= */
+    #birds-canvas {
+      position: fixed;
+      inset: 0;
       width: 100%;
-      padding: 11px 14px;
-      font-family: 'Inter', sans-serif;
-      font-size: 13.5px;
-      color: var(--text);
-      background: var(--bg);
+      height: 100%;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    /* ================= VIEW 3: NEWS CARDS ================= */
+    .news-card {
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--text);
-      box-shadow: 0 0 0 3px rgba(17, 17, 20, 0.05);
-    }
-
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .pill:hover {
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .pill.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    .date-divider {
-      margin: 28px 0 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--subtle);
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .card:hover {
-      border-color: #d8d8e2;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.045);
-      transform: translateY(-1px);
-    }
-
-    .card-img-wrap {
-      width: 100%;
-      height: 155px;
-      border-radius: 12px;
+      border-radius: 18px;
       overflow: hidden;
-      margin-bottom: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      transition:
+        border-color 0.25s ease,
+        box-shadow 0.35s var(--ease-out-expo),
+        transform 0.35s var(--ease-out-expo);
     }
 
-    .card-img {
+    .news-card.float-settle {
+      opacity: 0;
+      animation: cardFloatSettle 0.72s var(--ease-spring) forwards;
+    }
+
+    @keyframes cardFloatSettle {
+      0% {
+        opacity: 0;
+        transform: translateY(36px) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .news-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: 0 16px 36px -22px rgba(29, 78, 216, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .news-thumb {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      filter: saturate(0.75) contrast(0.98);
+      transition: transform 0.6s var(--ease-out-expo);
     }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+    .news-card:hover .news-thumb {
+      transform: scale(1.04);
     }
 
-    .badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    
-     /* Earthy Brown & Slate Blue Category Tints */
-    .badge[data-cat="INDUSTRY"] { background: #eef2f6; color: #2c4257; border-color: #d6e0ea; }
-    .badge[data-cat="TOOL"]     { background: #f0f4f8; color: #334e68; border-color: #d9e2ec; }
-    .badge[data-cat="MODEL"]    { background: #f4f1ec; color: #5c4938; border-color: #e4ddd3; }
-    .badge[data-cat="RESEARCH"] { background: #f5efe6; color: #6b4f35; border-color: #e6dac8; }
-    .badge[data-cat="PRODUCT"]  { background: #f3ece7; color: #593e2e; border-color: #e2d5cb; }
-
-    /* Active Button Tints */
-    .ddl-btn.active { background: #2c4257; border-color: #2c4257; color: #fff; }
-    .wul-btn.active { background: #5c4332; border-color: #5c4332; color: #fff; }
-    .pill[data-filter="__DDL__"].active { background: #2c4257; border-color: #2c4257; }
-    .pill[data-filter="__WUL__"].active { background: #5c4332; border-color: #5c4332; }
-
-    /* Subtle warm-paper + cool-mist top glow */
-    body {
-      background:
-        radial-gradient(circle at 18% 0%, #f1ede8 0%, transparent 40%),
-        radial-gradient(circle at 82% 0%, #edf2f6 0%, transparent 38%),
-        #fcfcfb;
-    }
-
-    /* Audio playing state */
-    #readLatestBtn.active, .divider-audio-btn.active {
-      background: #334e68;
-      border-color: #334e68;
-      color: #fff;
-    }
-    .source-link {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      color: var(--subtle);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .source-link:hover {
-      color: var(--text);
-      border-color: var(--text);
-    }
-
-    .card h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      line-height: 1.3;
-      margin-bottom: 8px;
-    }
-
-    .summary {
-      font-size: 14.5px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .summary.clamped {
+    .line-clamp-2 {
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .angles-panel {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s var(--ease-out-expo), opacity 0.3s ease, margin-top 0.3s ease;
+    }
+    .angles-panel.open {
+      max-height: 360px;
+      opacity: 1;
+      margin-top: 12px;
     }
 
-    button {
-      font-family: 'Inter', sans-serif;
-      font-size: 12.5px;
-      font-weight: 500;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    button:hover {
-      background: var(--surface-hover);
-      border-color: #d4d4de;
-    }
-
-    button.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    button.btn-mini {
-      padding: 5px 10px;
-      font-size: 11.5px;
-      border-radius: 8px;
-    }
-
-    .panel {
-      display: none;
-      margin-top: 16px;
-      padding: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      animation: fadeIn 0.18s ease;
-    }
-
-    .panel.open { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .panel label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 76px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: 'Inter', sans-serif;
-      font-size: 13.5px;
-      background: #ffffff;
-      color: var(--text);
-      resize: vertical;
-    }
-
-    textarea:focus {
-      outline: none;
-      border-color: var(--text);
-    }
-
-    .saved-hint {
-      font-size: 11px;
-      color: var(--subtle);
-      margin-top: 6px;
-    }
-
-    .earn-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 520px) {
-      .earn-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    .earn-box {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    .earn-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--subtle);
-      margin-bottom: 4px;
-    }
-
-    .earn-text {
-      font-size: 13px;
-      color: var(--text);
-      line-height: 1.45;
-    }
-
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 48px 16px;
-      font-size: 14px;
-    }
-
-    /* Slide-over Drawer for Saved DDL & WUL Notes */
+    /* Drawer & Modal */
     .drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 17, 20, 0.25);
-      backdrop-filter: blur(2px);
-      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
     }
-
-    .drawer-backdrop.open { display: block; }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(400px, 100vw);
-      height: 100vh;
-      background: var(--bg);
-      border-left: 1px solid var(--border);
-      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.08);
-      padding: 24px 20px;
-      overflow-y: auto;
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
       transform: translateX(100%);
-      transition: transform 0.22s ease;
-      z-index: 100;
+      transition: transform 0.42s var(--ease-out-expo);
+    }
+    .drawer-panel.open {
+      transform: translateX(0);
     }
 
-    .drawer.open { transform: translateX(0); }
-
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.35s var(--ease-out-expo), opacity 0.3s ease;
+    }
+    .modal-backdrop.open .modal-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
-    .drawer-header h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .drawer-section-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--subtle);
-      margin: 18px 0 10px;
-    }
-
-    .drawer-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .drawer-item-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .drawer-item-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: var(--subtle);
-      margin-bottom: 6px;
-    }
-
-    .drawer-item-note {
-      font-size: 12.5px;
-      color: var(--muted);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-top: 6px;
-      white-space: pre-wrap;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div class="header-top">
-        <div>
-          <div class="eyebrow">Automated AI Brief</div>
-          <h1>CLAR</h1>
-          <div class="date-row">
-            <div class="date" id="date">Loading latest updates...</div>
-            <button class="btn-mini" id="readLatestBtn" style="display:none;">Read Brief</button>
+  <!-- Full-screen Canvas for Golden/Pearl Sparkle Burst -->
+  <canvas id="birds-canvas" aria-hidden="true"></canvas>
+
+  <!-- Pure Visual 3D Magic Box Stage (No text labels) -->
+  <div id="magic-box-stage" aria-hidden="true"></div>
+
+  <!-- ==================== VIEW 1: INTRO FRONT PAGE ==================== -->
+  <section id="view-intro" class="relative w-full h-screen flex flex-col items-center justify-center bg-white overflow-hidden">
+    <canvas id="intro-ambient-canvas" aria-hidden="true"></canvas>
+
+    <div class="intro-rings" aria-hidden="true">
+      <div class="intro-ring ring-1"></div>
+      <div class="intro-ring ring-2"></div>
+      <div class="intro-ring ring-3"></div>
+    </div>
+
+    <div class="relative z-10 text-center px-6 select-none">
+      <h1 class="clar-wordmark pl-[0.14em]">CLAR</h1>
+      <div class="hairline-draw"></div>
+      <p class="fade-up-soft text-sm sm:text-base font-normal tracking-[0.03em] text-[#6e6e77] mb-10" style="animation-delay: 0.35s;">
+        Signal, distilled.
+      </p>
+      <div class="fade-up-soft" style="animation-delay: 0.52s;">
+        <button type="button" id="btn-enter" class="enter-btn">
+          <span>Enter</span>
+          <span class="enter-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: ASYMMETRIC CATEGORY HUB ==================== -->
+  <section id="view-hub" class="hidden min-h-screen flex flex-col md:flex-row bg-white">
+    <aside class="w-full md:w-56 shrink-0 border-b md:border-b-0 md:border-r border-[#e8e8ec] bg-white px-6 py-5 md:py-9 flex md:flex-col items-center md:items-start justify-between">
+      <div class="flex md:flex-col items-center md:items-start gap-4 md:gap-2.5">
+        <button
+          type="button"
+          id="btn-replay-intro"
+          class="inline-flex items-center gap-1.5 text-xs font-medium text-[#6e6e77] hover:text-[#111113] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Intro</span>
+        </button>
+        <span class="font-serif-editorial text-2xl font-normal tracking-[0.12em] text-[#111113]">CLAR</span>
+        <p id="hub-date" class="hidden md:block text-[11px] text-[#9a9aa2] tracking-tight">Dec 27, 2026</p>
+      </div>
+
+      <button
+        type="button"
+        id="open-drawer-hub"
+        class="inline-flex items-center gap-2 text-xs font-medium text-[#111113] border border-[#e8e8ec] hover:border-[#d4d4d8] bg-[#fafafa] hover:bg-white rounded-xl px-3.5 py-2.5 transition-all cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 text-[#6e6e77]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+        </svg>
+        <span>Saved &amp; Notes</span>
+        <span id="hub-saved-badge" class="text-[10px] font-semibold text-[#6e6e77] bg-white border border-[#e8e8ec] rounded-md px-1.5 py-0.5 leading-none">0</span>
+      </button>
+    </aside>
+
+    <main class="flex-1 flex flex-col justify-center px-5 py-8 sm:px-8 md:px-12 lg:px-16">
+      <div class="w-full max-w-6xl mx-auto">
+        <div class="mb-7 flex items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-[#9a9aa2] mb-1">Curated Channels</p>
+            <h2 class="font-serif-editorial text-3xl sm:text-4xl font-normal text-[#111113] leading-tight">
+              Choose your lens
+            </h2>
+          </div>
+          <p class="hidden sm:block text-[11px] text-[#6e6e77]" id="hub-total-count">12 briefs ready</p>
+        </div>
+
+        <div id="category-grid" class="bento-hub-grid"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== VIEW 3: CATEGORY NEWS GRID ==================== -->
+  <section id="view-category" class="hidden min-h-screen bg-white">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e8e8ec]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+            <button
+              type="button"
+              id="btn-back-categories"
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-[#6e6e77] hover:text-[#111113] border border-[#e8e8ec] hover:border-[#d4d4d8] bg-[#fafafa] hover:bg-white rounded-xl px-3 py-2 transition-colors shrink-0 cursor-pointer"
+            >
+              <span aria-hidden="true">&larr;</span>
+              <span>Categories</span>
+            </button>
+
+            <h2 id="active-category-title" class="font-serif-editorial text-2xl sm:text-3xl font-normal text-[#111113] truncate">
+              Industry
+            </h2>
+            <span id="active-category-count" class="hidden sm:inline text-[11px] text-[#9a9aa2] border border-[#e8e8ec] bg-[#fafafa] rounded-md px-2 py-0.5">0</span>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="relative hidden md:block">
+              <svg class="w-3.5 h-3.5 text-[#9a9aa2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+              </svg>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Search briefs..."
+                class="w-56 lg:w-64 pl-8 pr-3 py-2 text-xs bg-[#fafafa] border border-[#e8e8ec] rounded-xl text-[#111113] placeholder-[#9a9aa2] focus:outline-none focus:border-[#111113] focus:bg-white transition-colors"
+              />
+            </div>
+
+            <button
+              type="button"
+              id="open-drawer-cat"
+              class="inline-flex items-center gap-2 text-xs font-medium text-[#111113] border border-[#e8e8ec] hover:border-[#d4d4d8] bg-[#fafafa] hover:bg-white rounded-xl px-3 py-2 transition-colors cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5 text-[#6e6e77]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+              <span class="hidden sm:inline">Saved &amp; Notes</span>
+              <span id="saved-count-badge" class="text-[10px] font-semibold text-[#6e6e77] bg-white border border-[#e8e8ec] rounded-md px-1.5 py-0.5 leading-none">0</span>
+            </button>
           </div>
         </div>
-        <button id="openDrawerBtn">Saved & Notes</button>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div id="category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <div class="relative md:hidden">
+            <svg class="w-3.5 h-3.5 text-[#9a9aa2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+            </svg>
+            <input
+              id="search-input-mobile"
+              type="text"
+              placeholder="Search briefs..."
+              class="w-full sm:w-52 pl-8 pr-3 py-1.5 text-xs bg-[#fafafa] border border-[#e8e8ec] rounded-xl text-[#111113] placeholder-[#9a9aa2] focus:outline-none focus:border-[#111113] focus:bg-white transition-colors"
+            />
+          </div>
+        </div>
       </div>
     </header>
 
-    <div class="controls" id="controls" style="display:none;">
-      <input type="search" id="searchInput" class="search-input" placeholder="Search headlines, topics, or dates..." />
-      <div class="pills" id="filterPills"></div>
-    </div>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="empty-state" class="hidden text-center py-20">
+        <p class="text-sm text-[#6e6e77]">No briefs match your current filter.</p>
+      </div>
+    </main>
+  </section>
 
-    <main id="feed"></main>
+  <!-- ==================== SAVED & NOTES DRAWER ==================== -->
+  <div id="drawer-backdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/20 flex justify-end">
+    <div id="drawer-panel" class="drawer-panel w-full max-w-md bg-white h-full border-l border-[#e8e8ec] flex flex-col shadow-2xl">
+      <div class="px-6 py-5 border-b border-[#e8e8ec] flex items-center justify-between">
+        <h3 class="font-serif-editorial text-2xl font-normal text-[#111113]">Saved &amp; Notes</h3>
+        <button
+          type="button"
+          id="close-drawer"
+          aria-label="Close Saved and Notes"
+          class="p-2 rounded-xl text-[#6e6e77] hover:text-[#111113] hover:bg-[#fafafa] transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-6 pt-4 flex gap-5 border-b border-[#e8e8ec]">
+        <button
+          type="button"
+          id="tab-ddl"
+          class="pb-3 px-1 text-xs font-medium border-b-2 border-[#111113] text-[#111113] transition-colors cursor-pointer"
+        >
+          Saved DDL (<span id="ddl-tab-count">0</span>)
+        </button>
+        <button
+          type="button"
+          id="tab-wul"
+          class="pb-3 px-1 text-xs font-medium border-b-2 border-transparent text-[#6e6e77] hover:text-[#111113] transition-colors cursor-pointer"
+        >
+          WUL Notes (<span id="wul-tab-count">0</span>)
+        </button>
+      </div>
+
+      <div id="drawer-content" class="flex-1 overflow-y-auto px-6 py-5 space-y-3"></div>
+    </div>
   </div>
 
-  <!-- Slide-over Drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="drawer">
-    <div class="drawer-header">
-      <h3>DDL & WUL Archive</h3>
-      <button class="btn-mini" id="closeDrawerBtn">Close</button>
+  <!-- ==================== WUL NOTE MODAL ==================== -->
+  <div id="wul-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4">
+    <div class="modal-card w-full max-w-md bg-white rounded-2xl border border-[#e8e8ec] shadow-2xl p-6">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-[#9a9aa2] mb-1">What You Learned</p>
+          <h4 id="wul-modal-title" class="text-sm font-semibold text-[#111113] leading-snug">Brief Title</h4>
+        </div>
+        <button
+          type="button"
+          id="wul-modal-close"
+          aria-label="Close modal"
+          class="p-1.5 rounded-lg text-[#6e6e77] hover:text-[#111113] hover:bg-[#fafafa] cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <textarea
+        id="wul-textarea"
+        rows="4"
+        placeholder="Capture the key takeaway or idea..."
+        class="w-full p-3 text-xs bg-[#fafafa] border border-[#e8e8ec] rounded-xl text-[#111113] placeholder-[#9a9aa2] focus:outline-none focus:border-[#111113] focus:bg-white transition-colors resize-none"
+      ></textarea>
+      <div class="mt-4 flex items-center justify-end gap-2">
+        <button
+          type="button"
+          id="wul-cancel"
+          class="px-3.5 py-2 text-xs font-medium text-[#6e6e77] hover:text-[#111113] rounded-xl transition-colors cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          id="wul-save"
+          class="px-4 py-2 text-xs font-medium text-white bg-[#111113] hover:bg-black rounded-xl transition-colors cursor-pointer"
+        >
+          Save Note
+        </button>
+      </div>
     </div>
-    <div id="drawerContent"></div>
-  </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="toast-text" class="px-4 py-2 rounded-full bg-[#111113] text-white text-xs font-medium shadow-lg"></div>
+  </div>
 
   <script>
-    const DDL_KEY = 'CLAR_ddl';
-    const WUL_KEY = 'CLAR_wul';
+    // ==================== VIEW 1: AMBIENT PEARL/SILVER PARTICLES ====================
+    const ambCanvas = document.getElementById('intro-ambient-canvas');
+    const actx = ambCanvas.getContext('2d');
+    let ambW = 0;
+    let ambH = 0;
+    let ambParticles = [];
 
-    const getStore = (k) => JSON.parse(localStorage.getItem(k) || '{}');
-    const setStore = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+    function resizeAmbientCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ambW = window.innerWidth;
+      ambH = window.innerHeight;
+      ambCanvas.width = ambW * dpr;
+      ambCanvas.height = ambH * dpr;
+      actx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    let allItems = [];
-    let allDays = [];
-    let activeFilter = 'ALL';
-    let searchQuery = '';
-    let speakingDate = null;
-    const CATEGORY_IMAGES = {
-      INDUSTRY: [
-        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=75',
-        'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75',
-        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=75'
-      ],
-      TOOL: [
-        'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=75',
-        'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=75'
-      ],
-      MODEL: [
-        'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=75',
-        'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=75'
-      ],
-      RESEARCH: [
-        'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=75',
-        'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=75'
-      ],
-      PRODUCT: [
-        'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=75',
-        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=75'
-      ]
-    };
-
-    function getItemId(item, i) {
-      return item.id || item.title || String(i);
+      if (ambParticles.length === 0) {
+        for (let i = 0; i < 34; i++) {
+          ambParticles.push({
+            x: Math.random(),
+            y: Math.random(),
+            vx: (Math.random() - 0.5) * 0.00018,
+            vy: (Math.random() - 0.5) * 0.00018,
+            r: 1.2 + Math.random() * 2.2,
+            a: 0.14 + Math.random() * 0.24
+          });
+        }
+      }
     }
 
-    function escapeHtml(str = '') {
+    function drawAmbient() {
+      actx.clearRect(0, 0, ambW, ambH);
+      for (let i = 0; i < ambParticles.length; i++) {
+        const p = ambParticles[i];
+        p.x = (p.x + p.vx + 1) % 1;
+        p.y = (p.y + p.vy + 1) % 1;
+        const px = p.x * ambW;
+        const py = p.y * ambH;
+        actx.beginPath();
+        actx.arc(px, py, p.r, 0, Math.PI * 2);
+        actx.fillStyle = `rgba(37, 99, 235, ${p.a * 0.85})`;
+        actx.fill();
+      }
+      requestAnimationFrame(drawAmbient);
+    }
+
+    window.addEventListener('resize', resizeAmbientCanvas);
+
+    // ==================== POETIC BIRDS FLYING OUT CANVAS TRANSITION ====================
+    // ==================== PURE VISUAL 3D MAGIC BOX + SPARKLE BURST ====================
+    const birdsCanvas = document.getElementById('birds-canvas');
+    const bctx = birdsCanvas.getContext('2d');
+    const magicStage = document.getElementById('magic-box-stage');
+    let birdsAnimId = null;
+
+    function launchSparkleBurst(originX, originY) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = window.innerWidth;
+      const ch = window.innerHeight;
+      birdsCanvas.width = cw * dpr;
+      birdsCanvas.height = ch * dpr;
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const colors = [
+        'rgba(37, 99, 235, 0.95)',   // royal blue
+        'rgba(96, 165, 250, 0.92)',  // sky sapphire
+        'rgba(191, 219, 254, 0.95)', // ice blue
+        'rgba(255, 255, 255, 0.95)', // pure gleam
+        'rgba(30, 58, 138, 0.85)'    // deep navy
+      ];
+
+      const particles = Array.from({ length: 48 }, (_, i) => {
+        const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.25;
+        const speed = 3.2 + Math.random() * 6.5;
+        return {
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.6,
+          r: 1.4 + Math.random() * 3.0,
+          color: colors[i % colors.length],
+          alpha: 1,
+          life: 0,
+          maxLife: 0.72 + Math.random() * 0.45
+        };
+      });
+
+      const start = performance.now();
+      if (birdsAnimId) cancelAnimationFrame(birdsAnimId);
+
+      function frame(now) {
+        const elapsed = (now - start) / 1000;
+        bctx.clearRect(0, 0, cw, ch);
+
+        if (elapsed < 0.65) {
+          const p = elapsed / 0.65;
+          const radius = 32 + p * Math.max(cw, ch) * 0.34;
+          const grad = bctx.createRadialGradient(originX, originY, 0, originX, originY, radius);
+          grad.addColorStop(0, `rgba(147, 197, 253, ${(1 - p) * 0.45})`);
+          grad.addColorStop(0.45, `rgba(219, 234, 254, ${(1 - p) * 0.42})`);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          bctx.fillStyle = grad;
+          bctx.fillRect(0, 0, cw, ch);
+        }
+
+        let alive = false;
+        particles.forEach((pt) => {
+          pt.life = elapsed / pt.maxLife;
+          if (pt.life >= 1) return;
+          alive = true;
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.vx *= 0.965;
+          pt.vy *= 0.965;
+          pt.vy += 0.04;
+          pt.alpha = 1 - pt.life;
+
+          bctx.save();
+          bctx.globalAlpha = pt.alpha;
+          bctx.fillStyle = pt.color;
+          bctx.beginPath();
+          bctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          bctx.fill();
+          bctx.restore();
+        });
+
+        if (alive) {
+          birdsAnimId = requestAnimationFrame(frame);
+        } else {
+          bctx.clearRect(0, 0, cw, ch);
+          birdsAnimId = null;
+        }
+      }
+
+      birdsAnimId = requestAnimationFrame(frame);
+    }
+
+    function launchMagicBoxFromCard(sourceTileEl, imageSrc, onReveal) {
+      const rect = sourceTileEl.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+
+      // Fade and blur sibling cards without any overlay text
+      document.querySelectorAll('#category-grid .hub-tile').forEach((el) => {
+        if (el !== sourceTileEl) el.classList.add('sibling-fade');
+      });
+      sourceTileEl.style.opacity = '0';
+
+      // Create pure visual 3D hinged box matching clicked card's exact bounds
+      magicStage.innerHTML = '';
+      const shell = document.createElement('div');
+      shell.className = 'magic-box-shell';
+      shell.style.left = `${rect.left}px`;
+      shell.style.top = `${rect.top}px`;
+      shell.style.width = `${rect.width}px`;
+      shell.style.height = `${rect.height}px`;
+
+      shell.innerHTML = `
+        <div class="magic-box-base">
+          <div class="magic-box-glow"></div>
+        </div>
+        <div class="magic-box-lid">
+          <img src="${escapeHTML(imageSrc)}" alt="" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+        </div>
+      `;
+      magicStage.appendChild(shell);
+
+      // Pop the 3D lid open & trigger golden/pearl sparkle burst
+      requestAnimationFrame(() => {
+        shell.classList.add('is-open');
+        launchSparkleBurst(originX, originY);
+
+        // Launch 6 pure visual mini-cards popping directly outward from the box
+        const offsets = [
+          { x: -165, y: -115, r: -14 },
+          { x: 0,    y: -155, r: 2 },
+          { x: 165,  y: -115, r: 14 },
+          { x: -200, y: 18,   r: -10 },
+          { x: 200,  y: 18,   r: 10 },
+          { x: 0,    y: 95,   r: -3 }
+        ];
+
+        offsets.forEach((off, i) => {
+          const mini = document.createElement('div');
+          mini.className = 'mini-card-fly';
+          mini.style.left = `${originX}px`;
+          mini.style.top = `${originY}px`;
+          mini.innerHTML = `
+            <div class="mini-card-fly-bar"></div>
+            <div class="mini-card-fly-lines"><span></span><span></span></div>
+          `;
+          magicStage.appendChild(mini);
+
+          setTimeout(() => {
+            mini.style.opacity = '1';
+            mini.style.transform = `translate(calc(-50% + ${off.x}px), calc(-50% + ${off.y}px)) scale(1) rotate(${off.r}deg)`;
+          }, 90 + i * 38);
+        });
+      });
+
+      // Transition to View 3 so actual news cards spring straight out of the box origin
+      setTimeout(() => {
+        if (onReveal) onReveal(originX, originY);
+        magicStage.innerHTML = '';
+        sourceTileEl.style.opacity = '';
+        document.querySelectorAll('#category-grid .hub-tile').forEach((el) => {
+          el.classList.remove('sibling-fade');
+        });
+      }, 520);
+    }
+
+    // ==================== CATEGORIES (3×2 ASYMMETRIC BENTO) ====================
+    const CATEGORIES = [
+      {
+        id: 'industry',
+        label: 'Industry',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'research',
+        label: 'Research',
+        image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=85',
+        isCenter: true
+      },
+      {
+        id: 'tool',
+        label: 'Tool',
+        image: 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'model',
+        label: 'Model',
+        image: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&w=1000&q=85'
+      },
+      {
+        id: 'product',
+        label: 'Product',
+        image: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85',
+        isCenter: true
+      },
+      {
+        id: 'all',
+        label: 'All Briefs',
+        image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85'
+      }
+    ];
+
+    const FALLBACK_IMAGES = {
+      Industry: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
+      Research: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',
+      Tool: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+      Model: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80',
+      Product: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=80'
+    };
+
+    const FALLBACK_ITEMS = [
+      {
+        id: 'clar-01',
+        category: 'Industry',
+        title: 'AI Security Shifts Toward Real-Time Behavioral Detection',
+        summary: 'Financial infrastructure teams are replacing static rule engines with lightweight anomaly classifiers to counter automated social engineering.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Build a lightweight phishing-link inspector for independent creators and startups.',
+          'Curate a weekly micro-brief on applied AI defense for small engineering teams.'
+        ]
+      },
+      {
+        id: 'clar-02',
+        category: 'Industry',
+        title: 'Cloud Providers Expand Dedicated Inference Clusters in Asia',
+        summary: 'Regional datacenters in Seoul, Tokyo, and Mumbai add lower-latency GPU capacity aimed at real-time enterprise applications.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Publish an interactive cost and latency comparison dashboard across APAC endpoints.',
+          'Offer automated routing scripts that switch providers on peak load.'
+        ]
+      },
+      {
+        id: 'clar-03',
+        category: 'Industry',
+        title: 'Small Specialist Teams Outpace Legacy Software Rollouts',
+        summary: 'Founders combining automated CI/CD workflows with domain-specific models are shipping polished internal tools in days instead of quarters.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Document your end-to-end automated pipeline architecture as a paid blueprint.',
+          'Productize a starter template for self-updating curated web apps.'
+        ]
+      },
+      {
+        id: 'clar-04',
+        category: 'Research',
+        title: 'Sparse Attention Variants Cut Long-Context Memory Overhead',
+        summary: 'New empirical results show near-identical recall across million-token prompts while cutting KV-cache memory consumption in half.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Write a crisp visual breakdown of sparse attention math for student engineers.',
+          'Publish a reproducible Python benchmark comparing memory scaling.'
+        ]
+      },
+      {
+        id: 'clar-05',
+        category: 'Research',
+        title: 'Verifiable Synthetic Data Improves Small-Model Reasoning',
+        summary: 'Compact open models trained on programmatic, self-checked reasoning traces outperform larger baselines on structured math and code tasks.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Create clean verified datasets for C programming and algorithm practice.',
+          'Fine-tune a tiny local tutor specialized in step-by-step proofs.'
+        ]
+      },
+      {
+        id: 'clar-06',
+        category: 'Tool',
+        title: 'Zero-Config Evaluation Harness for Structured JSON Outputs',
+        summary: 'Developers can validate prompt revisions against strict JSON schemas inside GitHub Actions before deploying automation updates.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Package ready-made schema eval suites for daily news pipelines.',
+          'Add Slack or email diff alerts when summary tone drifts.'
+        ]
+      },
+      {
+        id: 'clar-07',
+        category: 'Tool',
+        title: 'Terminal Assistant Parses Failing CI Logs Into Minimal Fixes',
+        summary: 'An open-source CLI tool isolates YAML indentation issues and Git rebase conflicts directly from workflow runs.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Build a GitHub Action companion that comments minimal safe diffs on errors.',
+          'Launch a focused micro-course on resilient solo DevOps automation.'
+        ]
+      },
+      {
+        id: 'clar-08',
+        category: 'Model',
+        title: 'Compact Multimodal Weights Bring Fast Vision to Laptops',
+        summary: 'Quantized open models deliver sub-second diagram and handwriting interpretation locally without dedicated GPU hardware.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Build a private offline companion that converts notebook sketches to clean HTML.',
+          'Create a fast local screenshot-to-notes utility for students.'
+        ]
+      },
+      {
+        id: 'clar-09',
+        category: 'Model',
+        title: 'Open Reasoning Releases Narrow Gap on Multi-File Refactors',
+        summary: 'Independent benchmarks show the latest generation of open weights rivals proprietary models on code localization and test generation.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Deploy a self-hosted review tool tailored for Python and C repositories.',
+          'Write clear migration benchmarks comparing token cost vs. accuracy.'
+        ]
+      },
+      {
+        id: 'clar-10',
+        category: 'Product',
+        title: 'Calm Reading Apps Replace Infinite Feeds With Daily Briefs',
+        summary: 'Minimalist once-a-day digests are gaining traction among readers looking to stay sharp without algorithmic notification fatigue.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Evolve CLAR into custom topic editions for focused student cohorts.',
+          'Add optional cross-device sync for DDL queues and WUL journals.'
+        ]
+      },
+      {
+        id: 'clar-11',
+        category: 'Product',
+        title: 'Editorial Interfaces Favor Light Typography and Visual Calm',
+        summary: 'Designers are moving away from cluttered dashboards toward generous whitespace, serif headers, and purposeful full-color imagery.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Publish a clean UI kit inspired by minimalist editorial news hubs.',
+          'Offer design audits for technical founders shipping developer tools.'
+        ]
+      },
+      {
+        id: 'clar-12',
+        category: 'Product',
+        title: 'Personal Knowledge Tools Integrate Spaced Reflection Notes',
+        summary: 'Builders are pairing daily reading lists directly with lightweight "what you learned" prompts to turn passive browsing into durable skill.',
+        url: 'https://example.com',
+        image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80',
+        earnAngles: [
+          'Add weekly WUL digest exports into Markdown for Obsidian or Notion users.',
+          'Generate follow-up deep-dive reading paths from saved notes.'
+        ]
+      }
+    ];
+
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_DDL = 'clar_ddl_items';
+    const STORAGE_WUL = 'clar_wul_notes';
+
+    let allNewsItems = [];
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let activeDrawerTab = 'ddl';
+    let editingWulItemId = null;
+    let isTransitioning = false;
+    let shouldFloatSettle = false;
+    let lastBirdOrigin = null;
+    let savedDDL = loadJSON(STORAGE_DDL, []);
+    let savedWUL = loadJSON(STORAGE_WUL, []);
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // ==================== DATA LOADING ====================
+    function normalizeItems(raw) {
+      const list = Array.isArray(raw) ? raw : (raw && (raw.items || raw.updates || raw.news)) || [];
+      return list.map((item, i) => {
+        const category = item.category || 'Industry';
+        return {
+          id: item.id || `item-${i}`,
+          category,
+          title: item.title || item.headline || 'Untitled Brief',
+          summary: item.summary || item.description || '',
+          url: item.url || item.link || '#',
+          image: item.image || FALLBACK_IMAGES[category] || FALLBACK_IMAGES.Industry,
+          earnAngles: Array.isArray(item.earnAngles) ? item.earnAngles : (Array.isArray(item.earn_angles) ? item.earn_angles : [])
+        };
+      });
+    }
+
+    async function loadNewsData() {
+      try {
+        const res = await fetch('./updates.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Network error');
+        const data = await res.json();
+        const normalized = normalizeItems(data);
+        allNewsItems = normalized.length > 0 ? normalized : FALLBACK_ITEMS;
+        if (data && data.date) {
+          document.getElementById('hub-date').textContent = data.date;
+        }
+      } catch (err) {
+        allNewsItems = FALLBACK_ITEMS;
+      }
+      document.getElementById('hub-total-count').textContent = `${allNewsItems.length} briefs ready`;
+      renderHubGrid();
+    }
+
+    function getCategoryCount(catId) {
+      if (catId === 'all') return allNewsItems.length;
+      return allNewsItems.filter((item) => item.category.toLowerCase() === catId.toLowerCase()).length;
+    }
+
+    // ==================== VIEW TRANSITIONS ====================
+    const viewIntro = document.getElementById('view-intro');
+    const viewHub = document.getElementById('view-hub');
+    const viewCategory = document.getElementById('view-category');
+
+    function enterHubFromIntro() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      viewIntro.classList.add('view-exit');
+
+      setTimeout(() => {
+        viewIntro.classList.add('hidden');
+        viewIntro.classList.remove('view-exit');
+        viewHub.classList.remove('hidden');
+        viewHub.classList.remove('view-enter');
+        void viewHub.offsetWidth;
+        viewHub.classList.add('view-enter');
+        renderHubGrid();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        isTransitioning = false;
+      }, 360);
+    }
+
+    function replayIntro() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      viewHub.classList.add('view-exit');
+
+      setTimeout(() => {
+        viewHub.classList.add('hidden');
+        viewHub.classList.remove('view-exit');
+        viewIntro.classList.remove('hidden');
+        viewIntro.classList.remove('view-enter');
+        void viewIntro.offsetWidth;
+        viewIntro.classList.add('view-enter');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        isTransitioning = false;
+      }, 360);
+    }
+
+    function openCategoryView(categoryId, categoryLabel, sourceTileEl) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+
+      const catObj = CATEGORIES.find((c) => c.id === categoryId) || CATEGORIES[0];
+      launchMagicBoxFromCard(sourceTileEl, catObj.image, (originX, originY) => {
+        lastBirdOrigin = { x: originX, y: originY };
+        activeCategory = categoryId;
+        searchQuery = '';
+        shouldFloatSettle = true;
+        document.getElementById('search-input').value = '';
+        document.getElementById('search-input-mobile').value = '';
+        document.getElementById('active-category-title').textContent = categoryLabel;
+
+        viewHub.classList.add('hidden');
+        viewCategory.classList.remove('hidden');
+        viewCategory.classList.remove('view-enter');
+        void viewCategory.offsetWidth;
+        viewCategory.classList.add('view-enter');
+
+        renderCategoryPills();
+        renderNewsGrid();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        isTransitioning = false;
+      });
+    }
+
+    function backToHub() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      viewCategory.classList.add('view-exit');
+
+      setTimeout(() => {
+        viewCategory.classList.add('hidden');
+        viewCategory.classList.remove('view-exit');
+        viewHub.classList.remove('hidden');
+        viewHub.classList.remove('view-enter');
+        void viewHub.offsetWidth;
+        viewHub.classList.add('view-enter');
+        renderHubGrid();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        isTransitioning = false;
+      }, 340);
+    }
+
+    // ==================== RENDER VIEW 2: ASYMMETRIC HUB ====================
+    function renderHubGrid() {
+      const grid = document.getElementById('category-grid');
+      grid.innerHTML = '';
+
+      CATEGORIES.forEach((cat, idx) => {
+        const count = getCategoryCount(cat.id);
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = `hub-tile ${cat.isCenter ? 'hub-tile-center' : ''} text-left focus:outline-none focus:ring-2 focus:ring-[#111113] focus:ring-offset-2`;
+        tile.style.animationDelay = `${0.05 + idx * 0.055}s`;
+        tile.setAttribute('aria-label', `${cat.label} (${count} briefs)`);
+
+        tile.innerHTML = `
+          <img
+            src="${escapeHTML(cat.image)}"
+            alt="${escapeHTML(cat.label)}"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"></div>
+          <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between text-white">
+            <span class="font-serif-editorial text-2xl sm:text-3xl tracking-wide">${escapeHTML(cat.label)}</span>
+            <span class="text-[11px] font-medium opacity-85">${count}</span>
+          </div>
+        `;
+
+        tile.addEventListener('click', () => openCategoryView(cat.id, cat.label, tile));
+        grid.appendChild(tile);
+      });
+    }
+
+    // ==================== RENDER VIEW 3: PILLS & NEWS GRID ====================
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = '';
+
+      CATEGORIES.forEach((cat) => {
+        const isActive = activeCategory === cat.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+          isActive
+            ? 'bg-[#1d4ed8] text-white border-[#1d4ed8]'
+            : 'bg-[#fafafa] text-[#6e6e77] border-[#e8e8ec] hover:text-[#1d4ed8] hover:border-[#bfdbfe] hover:bg-[#eff6ff]'
+        }`;
+        btn.textContent = cat.label;
+        btn.addEventListener('click', () => {
+          activeCategory = cat.id;
+          shouldFloatSettle = true;
+          document.getElementById('active-category-title').textContent = cat.label;
+          renderCategoryPills();
+          renderNewsGrid();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function escapeHTML(str) {
       return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function renderEarn(earn) {
-      if (earn && typeof earn === 'object') {
-        const angles = [
-          { key: 'freelance', label: 'Freelance / Service' },
-          { key: 'content', label: 'Creator / Content' },
-          { key: 'product', label: 'Product / Template' },
-          { key: 'skill', label: 'Skill / Career' }
-        ];
-        return `
-          <div class="earn-grid">
-            ${angles.map(a => earn[a.key] ? `
-              <div class="earn-box">
-                <div class="earn-label">${a.label}</div>
-                <div class="earn-text">${escapeHtml(earn[a.key])}</div>
+    function getFilteredItems() {
+      return allNewsItems.filter((item) => {
+        const matchesCat =
+          activeCategory === 'all' ||
+          item.category.toLowerCase() === activeCategory.toLowerCase();
+        if (!matchesCat) return false;
+        if (!searchQuery.trim()) return true;
+        const q = searchQuery.toLowerCase();
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderNewsGrid() {
+      const grid = document.getElementById('news-grid');
+      const empty = document.getElementById('empty-state');
+      const items = getFilteredItems();
+      const flightOrigin = lastBirdOrigin ? { x: lastBirdOrigin.x, y: lastBirdOrigin.y } : null;
+      const animateFlight = shouldFloatSettle && Boolean(flightOrigin);
+
+      document.getElementById('active-category-count').textContent = `${items.length}`;
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        empty.classList.remove('hidden');
+        shouldFloatSettle = false;
+        lastBirdOrigin = null;
+        return;
+      }
+      empty.classList.add('hidden');
+
+      items.forEach((item, idx) => {
+        const ddlActive = savedDDL.some((x) => x.id === item.id);
+        const wulActive = savedWUL.some((x) => x.id === item.id);
+        const hasAngles = item.earnAngles && item.earnAngles.length > 0;
+
+        const card = document.createElement('article');
+        card.className = `news-card flex flex-col justify-between`;
+
+        const anglesListHTML = hasAngles
+          ? item.earnAngles
+              .map(
+                (a) =>
+                  `<li class="text-xs text-[#4b5563] leading-relaxed pl-3 relative before:content-[''] before:w-1 before:h-1 before:rounded-full before:bg-[#9a9aa2] before:absolute before:left-0 before:top-2">${escapeHTML(a)}</li>`
+              )
+              .join('')
+          : '';
+
+        card.innerHTML = `
+          <div>
+            <div class="aspect-[16/9] w-full overflow-hidden bg-[#fafafa]">
+              <img
+                src="${escapeHTML(item.image)}"
+                alt="${escapeHTML(item.title)}"
+                class="news-thumb"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x500/fafafa/6e6e77?text=${encodeURIComponent(item.category)}';"
+              />
+            </div>
+
+            <div class="p-5 pb-3">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[#6e6e77] bg-[#fafafa] border border-[#e8e8ec] rounded-md px-2 py-0.5">
+                  ${escapeHTML(item.category)}
+                </span>
+                <a
+                  href="${escapeHTML(item.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[11px] font-medium text-[#6e6e77] hover:text-[#111113] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>Read source</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
               </div>
-            ` : '').join('')}
+
+              <h3 class="text-[15px] font-semibold leading-snug text-[#111113] mb-2">
+                ${escapeHTML(item.title)}
+              </h3>
+
+              <p class="text-xs leading-relaxed text-[#6e6e77] line-clamp-2">
+                ${escapeHTML(item.summary)}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-3 border-t border-[#f3f4f6]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                data-action="ddl"
+                data-id="${escapeHTML(item.id)}"
+                class="px-2.5 py-1.5 text-[11px] font-medium rounded-lg border transition-colors cursor-pointer ${
+                  ddlActive
+                    ? 'bg-[#1d4ed8] text-white border-[#1d4ed8]'
+                    : 'bg-[#fafafa] text-[#111113] border-[#e8e8ec] hover:border-[#bfdbfe] hover:text-[#1d4ed8] hover:bg-[#eff6ff]'
+                }"
+              >
+                ${ddlActive ? 'Saved DDL' : 'DDL · Deep Dive Later'}
+              </button>
+
+              <button
+                type="button"
+                data-action="wul"
+                data-id="${escapeHTML(item.id)}"
+                class="px-2.5 py-1.5 text-[11px] font-medium rounded-lg border transition-colors cursor-pointer ${
+                  wulActive
+                    ? 'bg-[#1d4ed8] text-white border-[#1d4ed8]'
+                    : 'bg-[#fafafa] text-[#111113] border-[#e8e8ec] hover:border-[#bfdbfe] hover:text-[#1d4ed8] hover:bg-[#eff6ff]'
+                }"
+              >
+                ${wulActive ? 'Edit WUL' : 'WUL · What You Learned'}
+              </button>
+
+              ${
+                hasAngles
+                  ? `<button
+                      type="button"
+                      data-action="angles"
+                      data-id="${escapeHTML(item.id)}"
+                      class="px-2.5 py-1.5 text-[11px] font-medium rounded-lg border bg-[#fafafa] text-[#111113] border-[#e8e8ec] hover:border-[#d4d4d8] transition-colors cursor-pointer"
+                    >
+                      Earn Angles (${item.earnAngles.length})
+                    </button>`
+                  : ''
+              }
+            </div>
+
+            ${
+              hasAngles
+                ? `<div class="angles-panel" id="angles-${escapeHTML(item.id)}">
+                    <ul class="space-y-2 pt-2 border-t border-[#f3f4f6]">
+                      ${anglesListHTML}
+                    </ul>
+                  </div>`
+                : ''
+            }
           </div>
         `;
-      }
-      return `<div class="earn-box"><div class="earn-label">Earn Angle</div><div class="earn-text">${escapeHtml(earn || 'Explore ways to apply this update.')}</div></div>`;
-    }
 
-    // Audio / Read Brief via SpeechSynthesis
-    function toggleSpeakDate(dateStr, btn) {
-      if (!('speechSynthesis' in window)) {
-        alert('Audio reading is not supported in this browser.');
-        return;
-      }
+        grid.appendChild(card);
 
-      if (speakingDate === dateStr) {
-        window.speechSynthesis.cancel();
-        speakingDate = null;
-        updateAudioButtons();
-        return;
-      }
+        if (animateFlight && flightOrigin) {
+          requestAnimationFrame(() => {
+            const cRect = card.getBoundingClientRect();
+            const dx = flightOrigin.x - (cRect.left + cRect.width / 2);
+            const dy = flightOrigin.y - (cRect.top + cRect.height / 2);
+            const rot = (idx % 2 === 0 ? -1 : 1) * (4 + (idx % 3) * 2.5);
+            const delay = Math.min(idx * 55, 420);
 
-      window.speechSynthesis.cancel();
-      const dayItems = allItems.filter(it => it._date === dateStr);
-      if (!dayItems.length) return;
+            card.style.opacity = '0';
+            card.style.transform = `translate(${dx}px, ${dy}px) scale(0.32) rotate(${rot}deg)`;
+            card.style.transition = 'none';
 
-      const script = `CLAR brief for ${dateStr}. ` + dayItems.map((it, idx) =>
-        `Story ${idx + 1}: ${it.title}. ${it.summary}`
-      ).join(' ');
-
-      const utter = new SpeechSynthesisUtterance(script);
-      utter.rate = 1.02;
-      utter.onend = () => { speakingDate = null; updateAudioButtons(); };
-      utter.onerror = () => { speakingDate = null; updateAudioButtons(); };
-
-      speakingDate = dateStr;
-      updateAudioButtons();
-      window.speechSynthesis.speak(utter);
-    }
-
-    function updateAudioButtons() {
-      const latestDate = allDays[0]?.date;
-      const latestBtn = document.getElementById('readLatestBtn');
-      if (latestBtn && latestDate) {
-        latestBtn.textContent = speakingDate === latestDate ? 'Stop Audio' : 'Read Brief';
-        latestBtn.classList.toggle('active', speakingDate === latestDate);
-      }
-      document.querySelectorAll('.divider-audio-btn').forEach(btn => {
-        const d = btn.dataset.date;
-        btn.textContent = speakingDate === d ? 'Stop Audio' : 'Read Brief';
-        btn.classList.toggle('active', speakingDate === d);
-      });
-    }
-
-    function renderPills() {
-      const pillsEl = document.getElementById('filterPills');
-      const ddl = getStore(DDL_KEY);
-      const wul = getStore(WUL_KEY);
-
-      const categories = [...new Set(allItems.map(it => (it.category || 'UPDATE').toUpperCase()))];
-      const savedCount = allItems.filter((it, i) => !!ddl[getItemId(it, i)]).length;
-      const wulCount = allItems.filter((it, i) => !!(wul[getItemId(it, i)] || '').trim()).length;
-
-      const pillDefs = [
-        { key: 'ALL', label: `All (${allItems.length})` },
-        ...categories.map(c => ({ key: c, label: c })),
-        { key: '__DDL__', label: `Saved DDL (${savedCount})` },
-        { key: '__WUL__', label: `WUL Notes (${wulCount})` }
-      ];
-
-      pillsEl.innerHTML = pillDefs.map(p => `
-        <button class="pill ${activeFilter === p.key ? 'active' : ''}" data-filter="${escapeHtml(p.key)}">
-          ${escapeHtml(p.label)}
-        </button>
-      `).join('');
-
-      pillsEl.querySelectorAll('.pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeFilter = btn.dataset.filter;
-          renderPills();
-          renderFeed();
-        });
-      });
-
-      const openDrawerBtn = document.getElementById('openDrawerBtn');
-      openDrawerBtn.textContent = savedCount ? `Saved & Notes (${savedCount})` : 'Saved & Notes';
-    }
-
-    function renderFeed() {
-      const feed = document.getElementById('feed');
-      const ddl = getStore(DDL_KEY);
-      const wul = getStore(WUL_KEY);
-      const q = searchQuery.trim().toLowerCase();
-
-      const filtered = allItems.map((item, i) => ({ item, i })).filter(({ item, i }) => {
-        const id = getItemId(item, i);
-        const cat = (item.category || 'UPDATE').toUpperCase();
-
-        if (activeFilter === '__DDL__' && !ddl[id]) return false;
-        if (activeFilter === '__WUL__' && !(wul[id] || '').trim()) return false;
-        if (activeFilter !== 'ALL' && activeFilter !== '__DDL__' && activeFilter !== '__WUL__' && cat !== activeFilter) return false;
-
-        if (q) {
-          const hay = `${item.title || ''} ${item.summary || ''} ${cat} ${item._date || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+            requestAnimationFrame(() => {
+              card.style.transition = `transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}ms, opacity 0.4s ease ${delay}ms`;
+              card.style.opacity = '1';
+              card.style.transform = 'translate(0, 0) scale(1) rotate(0deg)';
+              setTimeout(() => {
+                card.style.transition = '';
+                card.style.transform = '';
+                card.style.opacity = '';
+              }, 950 + delay);
+            });
+          });
         }
-        return true;
       });
 
-      if (!filtered.length) {
-        feed.innerHTML = '<div class="empty">No matching updates found. Try clearing your search or filter.</div>';
-        return;
-      }
-
-      let lastDate = null;
-      feed.innerHTML = filtered.map(({ item, i }, idx) => {
-        const id = getItemId(item, i);
-        const isSaved = !!ddl[id];
-        const note = wul[id] || '';
-        const earnData = item.earn || item.earn_angle || '';
-        const url = item.url || item.link || '';
-        const catKey = (item.category || 'UPDATE').toUpperCase();
-        const catPool = CATEGORY_IMAGES[catKey] || [];
-        const imgUrl = item.image || (catPool.length ? catPool[i % catPool.length] : '');
-        
-        const showDivider = item._date && item._date !== lastDate && idx > 0;
-        lastDate = item._date;
-
-        const dateHeading = showDivider ? `
-          <div class="date-divider">
-            <span>${escapeHtml(item._date)}</span>
-            <button class="btn-mini divider-audio-btn" data-date="${escapeHtml(item._date)}">Read Brief</button>
-          </div>
-        ` : '';
-
-        return `
-          ${dateHeading}
-          <article class="card">
-          ${imgUrl ? `
-          <div class="card-img-wrap">
-          <img class="card-img" src="${escapeHtml(imgUrl)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none';" />
-          </div>
-          ` : ''}
-            <div class="card-top">
-              <span class="badge">${escapeHtml(item.category || 'UPDATE')}</span>
-              ${url ? `<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Read source ↗</a>` : ''}
-            </div>
-            <h2>${escapeHtml(item.title)}</h2>
-            <p class="summary">${escapeHtml(item.summary)}</p>
-
-            <div class="actions">
-              <button class="ddl-btn ${isSaved ? 'active' : ''}" data-id="${encodeURIComponent(id)}">
-                ${isSaved ? 'Saved in DDL' : 'DDL · Deep Dive Later'}
-              </button>
-              <button class="wul-btn ${note.trim() ? 'active' : ''}" data-target="wul-${i}">
-                ${note.trim() ? 'WUL · Note Added' : 'WUL · What You Learned'}
-              </button>
-              <button class="earn-btn" data-target="earn-${i}">Earn Angles (4)</button>
-            </div>
-
-            <div class="panel" id="wul-${i}">
-              <label>Write 1 thing you learned:</label>
-              <textarea data-id="${encodeURIComponent(id)}" placeholder="In your own words...">${escapeHtml(note)}</textarea>
-              <div class="saved-hint">Saved locally on this device.</div>
-            </div>
-
-            <div class="panel" id="earn-${i}">
-              ${renderEarn(earnData)}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      document.querySelectorAll('.divider-audio-btn').forEach(btn => {
-        btn.addEventListener('click', () => toggleSpeakDate(btn.dataset.date, btn));
-      });
-
-      document.querySelectorAll('.ddl-btn').forEach(btn => {
+      grid.querySelectorAll('button[data-action]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const id = decodeURIComponent(btn.dataset.id);
-          const store = getStore(DDL_KEY);
-          if (store[id]) {
-            delete store[id];
-            btn.classList.remove('active');
-            btn.textContent = 'DDL · Deep Dive Later';
-          } else {
-            store[id] = true;
-            btn.classList.add('active');
-            btn.textContent = 'Saved in DDL';
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+          const item = allNewsItems.find((x) => x.id === id);
+          if (!item) return;
+          shouldFloatSettle = false;
+          if (action === 'ddl') toggleDDL(item);
+          if (action === 'wul') openWulModal(item);
+          if (action === 'angles') {
+            const panel = document.getElementById(`angles-${id}`);
+            if (panel) panel.classList.toggle('open');
           }
-          setStore(DDL_KEY, store);
-          renderPills();
         });
       });
 
-      document.querySelectorAll('.wul-btn, .earn-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const panel = document.getElementById(btn.dataset.target);
-          const isOpen = panel.classList.toggle('open');
-          btn.classList.toggle('active', isOpen);
-        });
-      });
-
-      document.querySelectorAll('textarea').forEach(area => {
-        area.addEventListener('input', () => {
-          const id = decodeURIComponent(area.dataset.id);
-          const store = getStore(WUL_KEY);
-          store[id] = area.value;
-          setStore(WUL_KEY, store);
-          renderPills();
-        });
-      });
-
-      updateAudioButtons();
+      shouldFloatSettle = false;
+      lastBirdOrigin = null;
     }
 
-    function renderDrawer() {
-      const content = document.getElementById('drawerContent');
-      const ddl = getStore(DDL_KEY);
-      const wul = getStore(WUL_KEY);
-
-      const savedItems = allItems
-        .map((item, i) => ({ item, id: getItemId(item, i) }))
-        .filter(({ id }) => !!ddl[id]);
-
-      const notedItems = allItems
-        .map((item, i) => ({ item, id: getItemId(item, i), note: (wul[getItemId(item, i)] || '').trim() }))
-        .filter(({ note }) => !!note);
-
-      let html = `<div class="drawer-section-title">Saved for Deep Dive (${savedItems.length})</div>`;
-      if (!savedItems.length) {
-        html += `<p style="font-size:13px;color:var(--subtle);">No stories saved in DDL yet.</p>`;
+    // ==================== DDL / WUL / DRAWER ====================
+    function toggleDDL(item) {
+      const exists = savedDDL.some((x) => x.id === item.id);
+      if (exists) {
+        savedDDL = savedDDL.filter((x) => x.id !== item.id);
+        showToast('Removed from DDL');
       } else {
-        html += savedItems.map(({ item, id }) => `
-          <div class="drawer-item">
-            <div class="drawer-item-meta">${escapeHtml(item._date || '')} · ${escapeHtml(item.category || 'UPDATE')}</div>
-            <div class="drawer-item-title">${escapeHtml(item.title)}</div>
-            <button class="btn-mini drawer-unsave" data-id="${encodeURIComponent(id)}" style="margin-top:6px;">Remove from DDL</button>
-          </div>
-        `).join('');
-      }
-
-      html += `<div class="drawer-section-title">Your WUL Notes (${notedItems.length})</div>`;
-      if (!notedItems.length) {
-        html += `<p style="font-size:13px;color:var(--subtle);">No notes written yet. Open WUL on any card to jot down what you learned.</p>`;
-      } else {
-        html += notedItems.map(({ item, note }) => `
-          <div class="drawer-item">
-            <div class="drawer-item-meta">${escapeHtml(item._date || '')}</div>
-            <div class="drawer-item-title">${escapeHtml(item.title)}</div>
-            <div class="drawer-item-note">${escapeHtml(note)}</div>
-          </div>
-        `).join('');
-      }
-
-      content.innerHTML = html;
-
-      content.querySelectorAll('.drawer-unsave').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = decodeURIComponent(btn.dataset.id);
-          const store = getStore(DDL_KEY);
-          delete store[id];
-          setStore(DDL_KEY, store);
-          renderPills();
-          renderFeed();
-          renderDrawer();
+        savedDDL.unshift({
+          id: item.id,
+          title: item.title,
+          category: item.category,
+          url: item.url,
+          savedAt: new Date().toLocaleDateString()
         });
-      });
+        showToast('Saved to DDL');
+      }
+      saveJSON(STORAGE_DDL, savedDDL);
+      updateBadges();
+      renderNewsGrid();
+      renderDrawer();
+    }
+
+    function openWulModal(item) {
+      editingWulItemId = item.id;
+      document.getElementById('wul-modal-title').textContent = item.title;
+      const existing = savedWUL.find((x) => x.id === item.id);
+      document.getElementById('wul-textarea').value = existing ? existing.note : '';
+      document.getElementById('wul-modal').classList.add('open');
+      setTimeout(() => document.getElementById('wul-textarea').focus(), 120);
+    }
+
+    function closeWulModal() {
+      document.getElementById('wul-modal').classList.remove('open');
+      editingWulItemId = null;
+    }
+
+    function saveWulNote() {
+      if (!editingWulItemId) return;
+      const item = allNewsItems.find((x) => x.id === editingWulItemId);
+      const text = document.getElementById('wul-textarea').value.trim();
+
+      if (!text) {
+        savedWUL = savedWUL.filter((x) => x.id !== editingWulItemId);
+        showToast('Note cleared');
+      } else {
+        const idx = savedWUL.findIndex((x) => x.id === editingWulItemId);
+        const entry = {
+          id: editingWulItemId,
+          title: item ? item.title : 'Saved Note',
+          category: item ? item.category : 'Note',
+          note: text,
+          updatedAt: new Date().toLocaleDateString()
+        };
+        if (idx >= 0) savedWUL[idx] = entry;
+        else savedWUL.unshift(entry);
+        showToast('WUL note saved');
+      }
+
+      saveJSON(STORAGE_WUL, savedWUL);
+      updateBadges();
+      closeWulModal();
+      renderNewsGrid();
+      renderDrawer();
     }
 
     function openDrawer() {
       renderDrawer();
-      document.getElementById('drawer').classList.add('open');
-      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('drawer-backdrop').classList.add('open');
+      document.getElementById('drawer-panel').classList.add('open');
     }
 
     function closeDrawer() {
-      document.getElementById('drawer').classList.remove('open');
-      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('drawer-backdrop').classList.remove('open');
+      document.getElementById('drawer-panel').classList.remove('open');
     }
 
-    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
-    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
-    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+    function updateBadges() {
+      const total = savedDDL.length + savedWUL.length;
+      document.getElementById('hub-saved-badge').textContent = String(total);
+      document.getElementById('saved-count-badge').textContent = String(total);
+      document.getElementById('ddl-tab-count').textContent = String(savedDDL.length);
+      document.getElementById('wul-tab-count').textContent = String(savedWUL.length);
+    }
 
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderFeed();
-    });
+    function renderDrawer() {
+      updateBadges();
+      const container = document.getElementById('drawer-content');
+      const tabDDL = document.getElementById('tab-ddl');
+      const tabWUL = document.getElementById('tab-wul');
 
-    document.getElementById('readLatestBtn').addEventListener('click', () => {
-      if (allDays[0]?.date) toggleSpeakDate(allDays[0].date);
-    });
+      if (activeDrawerTab === 'ddl') {
+        tabDDL.className = 'pb-3 px-1 text-xs font-medium border-b-2 border-[#1d4ed8] text-[#1d4ed8] transition-colors cursor-pointer';
+        tabWUL.className = 'pb-3 px-1 text-xs font-medium border-b-2 border-transparent text-[#6e6e77] hover:text-[#1d4ed8] transition-colors cursor-pointer';
 
-    async function loadFeed() {
-      const feed = document.getElementById('feed');
-      const dateEl = document.getElementById('date');
-
-      try {
-        const res = await fetch('updates.json?t=' + Date.now());
-        if (!res.ok) throw new Error('No feed');
-        const data = await res.json();
-
-        allDays = Array.isArray(data) ? data : [data];
-        allItems = allDays.flatMap(day =>
-          (day.updates || []).map(item => ({ ...item, _date: day.date || '' }))
-        );
-
-        dateEl.textContent = allDays[0]?.date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-
-        if (!allItems.length) {
-          feed.innerHTML = '<div class="empty">No updates yet. Run your GitHub Actions workflow to fetch today’s AI news.</div>';
+        if (savedDDL.length === 0) {
+          container.innerHTML = `<p class="text-xs text-[#9a9aa2] py-12 text-center">No saved deep dives yet.</p>`;
           return;
         }
 
-        document.getElementById('controls').style.display = 'flex';
-        document.getElementById('readLatestBtn').style.display = 'inline-block';
+        container.innerHTML = savedDDL
+          .map(
+            (item) => `
+            <div class="p-4 border border-[#e8e8ec] rounded-xl bg-[#fafafa]">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[#6e6e77]">${escapeHTML(item.category)}</span>
+                <button
+                  type="button"
+                  data-remove-ddl="${escapeHTML(item.id)}"
+                  class="text-[11px] text-[#9a9aa2] hover:text-[#111113] cursor-pointer"
+                >
+                  Delete
+                </button>
+              </div>
+              <a
+                href="${escapeHTML(item.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-medium text-[#111113] hover:underline leading-snug block"
+              >
+                ${escapeHTML(item.title)}
+              </a>
+            </div>
+          `
+          )
+          .join('');
 
-        renderPills();
-        renderFeed();
-      } catch (e) {
-        dateEl.textContent = '';
-        feed.innerHTML = '<div class="empty">Could not load updates.json yet.</div>';
+        container.querySelectorAll('[data-remove-ddl]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.removeDdl;
+            savedDDL = savedDDL.filter((x) => x.id !== id);
+            saveJSON(STORAGE_DDL, savedDDL);
+            renderDrawer();
+            renderNewsGrid();
+          });
+        });
+      } else {
+        tabWUL.className = 'pb-3 px-1 text-xs font-medium border-b-2 border-[#1d4ed8] text-[#1d4ed8] transition-colors cursor-pointer';
+        tabDDL.className = 'pb-3 px-1 text-xs font-medium border-b-2 border-transparent text-[#6e6e77] hover:text-[#1d4ed8] transition-colors cursor-pointer';
+
+        if (savedWUL.length === 0) {
+          container.innerHTML = `<p class="text-xs text-[#9a9aa2] py-12 text-center">No WUL notes recorded yet.</p>`;
+          return;
+        }
+
+        container.innerHTML = savedWUL
+          .map(
+            (item) => `
+            <div class="p-4 border border-[#e8e8ec] rounded-xl bg-[#fafafa]">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[#6e6e77]">${escapeHTML(item.category)}</span>
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    data-edit-wul="${escapeHTML(item.id)}"
+                    class="text-[11px] text-[#6e6e77] hover:text-[#111113] cursor-pointer"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    data-remove-wul="${escapeHTML(item.id)}"
+                    class="text-[11px] text-[#9a9aa2] hover:text-[#111113] cursor-pointer"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+              <p class="text-xs font-semibold text-[#111113] leading-snug mb-2">${escapeHTML(item.title)}</p>
+              <p class="text-xs text-[#4b5563] leading-relaxed whitespace-pre-wrap">${escapeHTML(item.note)}</p>
+            </div>
+          `
+          )
+          .join('');
+
+        container.querySelectorAll('[data-edit-wul]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.editWul;
+            const item = allNewsItems.find((x) => x.id === id) || savedWUL.find((x) => x.id === id);
+            if (item) {
+              closeDrawer();
+              openWulModal(item);
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-remove-wul]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.removeWul;
+            savedWUL = savedWUL.filter((x) => x.id !== id);
+            saveJSON(STORAGE_WUL, savedWUL);
+            renderDrawer();
+            renderNewsGrid();
+          });
+        });
       }
     }
 
-    loadFeed();
+    // ==================== EVENT WIRING ====================
+    document.getElementById('btn-enter').addEventListener('click', enterHubFromIntro);
+    document.getElementById('btn-replay-intro').addEventListener('click', replayIntro);
+    document.getElementById('btn-back-categories').addEventListener('click', backToHub);
+    document.getElementById('open-drawer-hub').addEventListener('click', openDrawer);
+    document.getElementById('open-drawer-cat').addEventListener('click', openDrawer);
+    document.getElementById('close-drawer').addEventListener('click', closeDrawer);
+    document.getElementById('drawer-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'drawer-backdrop') closeDrawer();
+    });
+
+    document.getElementById('tab-ddl').addEventListener('click', () => {
+      activeDrawerTab = 'ddl';
+      renderDrawer();
+    });
+    document.getElementById('tab-wul').addEventListener('click', () => {
+      activeDrawerTab = 'wul';
+      renderDrawer();
+    });
+
+    document.getElementById('wul-modal-close').addEventListener('click', closeWulModal);
+    document.getElementById('wul-cancel').addEventListener('click', closeWulModal);
+    document.getElementById('wul-save').addEventListener('click', saveWulNote);
+    document.getElementById('wul-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'wul-modal') closeWulModal();
+    });
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderNewsGrid();
+    }
+    document.getElementById('search-input').addEventListener('input', (e) => handleSearch(e.target.value));
+    document.getElementById('search-input-mobile').addEventListener('input', (e) => handleSearch(e.target.value));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closeWulModal();
+      }
+    });
+
+    // ==================== INIT ====================
+    window.onload = function () {
+      resizeAmbientCanvas();
+      requestAnimationFrame(drawAmbient);
+      updateBadges();
+      loadNewsData();
+    };
   </script>
 </body>
 </html>
+      
