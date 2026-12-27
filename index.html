@@ -1277,7 +1277,17 @@
           item.earn_angles ||
           item.angles ||
           item.monetization ||
+          item.earn ||
           [];
+
+        let earnAngles = [];
+        if (Array.isArray(rawAngles)) {
+          earnAngles = rawAngles;
+        } else if (rawAngles && typeof rawAngles === 'object') {
+          earnAngles = Object.entries(rawAngles)
+            .filter(([, v]) => v && String(v).trim())
+            .map(([k, v]) => `${k.charAt(0).toUpperCase() + k.slice(1)}: ${v}`);
+        }
 
         return {
           id: item.id || `item-${i}`,
@@ -1286,7 +1296,7 @@
           summary: rawSummary,
           url: rawUrl,
           image: rawImage,
-          earnAngles: Array.isArray(rawAngles) ? rawAngles : []
+          earnAngles
         };
       });
     }
