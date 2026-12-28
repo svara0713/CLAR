@@ -1,5 +1,88 @@
 [
   {
+    "date": "December 28, 2026",
+    "updates": [
+      {
+        "title": "Trump Warns Chip Export Bill Threatens Taiwan Security",
+        "category": "Industry",
+        "summary": "Political leaders warn that strict new semiconductor export controls could drastically escalate geopolitical tensions involving Taiwan. This policy debate directly impacts global hardware supply chains and enterprise AI infrastructure planning.",
+        "earn": {
+          "freelance": "Audit hardware dependency risks for startups relying on foreign semiconductor supply chains.",
+          "content": "Break down how export bills impact consumer GPU prices and local AI server setups.",
+          "product": "A modular spreadsheet tracking hardware supply chain bottlenecks and alternative sourcing.",
+          "skill": "Semiconductor supply chain analysis"
+        },
+        "link": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+        "image": ""
+      },
+      {
+        "title": "Google Adds Guardrails to Prevent Gemini Cryptography Weaknesses",
+        "category": "Model",
+        "summary": "Google is introducing specific safety filters to stop its Gemini model from accidentally suggesting or generating flawed cryptography. This highlights the delicate balance between enabling AI coding assistance and maintaining enterprise security standards.",
+        "earn": {
+          "freelance": "Perform security code reviews on AI-generated applications to catch cryptographic flaws.",
+          "content": "A short video showing how easily AI writes insecure code and how to fix it.",
+          "product": "A checklist template for securely vetting AI-generated code snippets in production.",
+          "skill": "Secure coding practices"
+        },
+        "link": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+        "image": ""
+      },
+      {
+        "title": "Asia-Pacific Region Placed on High Cyber Alert",
+        "category": "Industry",
+        "summary": "The Asia-Pacific region closed out the year on high alert following suspected AI-assisted cyberattacks on payment systems and major data breaches. These incidents underscore the growing weaponization of automation in modern digital threats.",
+        "earn": {
+          "freelance": "Provide vulnerability assessments and penetration testing for regional fintech platforms.",
+          "content": "Analyze recent AI-assisted cyberattacks and what developers can do to stay safe.",
+          "product": "An incident response playbook guide for small digital businesses.",
+          "skill": "Cybersecurity threat modeling"
+        },
+        "link": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+        "image": ""
+      },
+      {
+        "title": "OpenAI Previews New AI Animation and Editing Tools",
+        "category": "Tool",
+        "summary": "OpenAI showcased a deeper preview of tools allowing artists to generate and refine fully editable animations using AI. This advancement bridges the gap between generative media and traditional digital production pipelines.",
+        "earn": {
+          "freelance": "Create custom AI-generated animated assets and promotional clips for local businesses.",
+          "content": "A timelapse reel comparing traditional animation workflow versus AI-assisted editing.",
+          "product": "A preset prompt bundle for generating consistent animated characters and worlds.",
+          "skill": "AI prompt engineering for video"
+        },
+        "link": "https://openai.com/index/animating-worlds",
+        "image": ""
+      },
+      {
+        "title": "OpenAI Investigates Surprising Social Behaviors in AI Agents",
+        "category": "Research",
+        "summary": "OpenAI published findings on unexpected creative and social dynamics emerging within teams of interacting AI agents. Understanding these multi-agent behaviors is crucial for improving system alignment and robust control mechanisms.",
+        "earn": {
+          "freelance": "Build custom multi-agent workflow automations for enterprise clients using frameworks like CrewAI.",
+          "content": "Explain weird emergent AI behaviors in simple terms using engaging visual storytelling.",
+          "product": "A starter template for deploying collaborative multi-agent autonomous loops.",
+          "skill": "Multi-agent systems architecture"
+        },
+        "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "image": ""
+      },
+      {
+        "title": "OpenAI Launches GPT-6.3 Astra for Financial Services",
+        "category": "Model",
+        "summary": "OpenAI released a specialized version of ChatGPT for Financial Services powered by GPT-6.3 Astra, featuring enhanced reasoning and screening tools. These upgrades give financial analysts native access to deeper reasoning and expanded dataset integration.",
+        "earn": {
+          "freelance": "Integrate financial custom GPT workflows and data pipelines for accounting firms.",
+          "content": "Test out the new financial reasoning features live on camera and review the results.",
+          "product": "A guide on building custom financial analysis agents for small advisory firms.",
+          "skill": "Financial data integration"
+        },
+        "link": "https://openai.com/index/chatgpt-financial-services-updates",
+        "image": ""
+      }
+    ]
+  },
+  {
     "date": "December 27, 2026",
     "updates": [
       {
