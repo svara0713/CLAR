@@ -3,79 +3,79 @@
     "date": "December 28, 2026",
     "updates": [
       {
-        "title": "Using word-guessing games to benchmark frontier AI models",
+        "title": "Can a word-guessing game keep AI under control?",
         "category": "Research",
-        "summary": "Perplexity proposes a novel word-guessing game to accurately measure and cap the capabilities of advanced AI models. This approach introduces a practical evaluation metric to help control rapidly accelerating AI research.",
+        "summary": "Perplexity presents a novel method for accurately evaluating and capping frontier AI model capabilities. This matters because establishing reliable capability limits is essential for safe AI development.",
         "earn": {
-          "freelance": "Offer custom AI model evaluation and safety auditing services for startups.",
-          "content": "Post a Reel breaking down how a simple word game can test dangerous AI capabilities.",
-          "product": "Sell an AI model benchmarking checklist and testing framework template.",
-          "skill": "Learn AI safety alignment and behavioral evaluation methodologies."
+          "freelance": "Offer AI evaluation and safety benchmarking consulting for tech startups.",
+          "content": "A short video breaking down how word games can test advanced AI reasoning limits.",
+          "product": "An evaluation checklist guide for assessing frontier AI model safety risks.",
+          "skill": "AI benchmarking and capability evaluation methodology."
         },
         "link": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
         "image": ""
       },
       {
-        "title": "Five survival lessons for AI startup founders in 2027",
+        "title": "When OpenAI ships your roadmap: 5 lessons for founders",
         "category": "Industry",
-        "summary": "Venture capitalists and tech executives share strategic insights on how startups can survive when foundational labs ship competing features. Founders must adapt quickly and target defensible niches to stay competitive.",
+        "summary": "Venture capitalists and executives share strategic lessons for AI founders competing against rapid platform expansions. This matters because early-stage startups must adapt quickly when tech giants build core product features.",
         "earn": {
-          "freelance": "Provide strategic roadmap consulting for early-stage AI product startups.",
-          "content": "Share a TikTok breaking down why building wrappers is failing AI founders.",
-          "product": "Sell a defensibility audit template and strategic pivot framework for founders.",
-          "skill": "Master venture strategy and platform-risk mitigation for tech products."
+          "freelance": "Provide strategic pivot and product differentiation consulting for early-stage AI startups.",
+          "content": "A post sharing the top survival rules for AI startups facing platform dominance.",
+          "product": "A modular feature-moat analysis framework for startup founders.",
+          "skill": "Strategic product positioning and platform risk assessment."
         },
         "link": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
         "image": ""
       },
       {
-        "title": "Trump warns chip export bill threatens Taiwan security",
+        "title": "Trump warns Republicans that chip export bill risks Taiwan",
         "category": "Industry",
-        "summary": "A message from Donald Trump warned congressional Republicans that strict new chip export controls could dramatically increase geopolitical risks involving Taiwan. The debate highlights the intense global stakes surrounding semiconductor supply chains.",
+        "summary": "Political warnings highlight major geopolitical risks tied to upcoming semiconductor export control legislation. This matters because hardware supply chains heavily dictate the global trajectory of AI infrastructure.",
         "earn": {
-          "freelance": "Provide geopolitical risk and supply chain impact assessments for tech firms.",
-          "content": "Create a carousel post explaining how US-Taiwan chip politics affect local hardware prices.",
-          "product": "Sell a semiconductor supply chain monitoring dashboard template.",
-          "skill": "Learn tech geopolitics and hardware supply chain analysis."
+          "freelance": "Provide hardware supply chain risk analysis reports for hardware-dependent businesses.",
+          "content": "A quick update explaining how chip export bills impact global AI hardware costs.",
+          "product": "A tracker template monitoring global semiconductor policy shifts and supply impacts.",
+          "skill": "Geopolitical risk analysis for technology sectors."
         },
         "link": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
         "image": ""
       },
       {
-        "title": "OpenAI previews tools for creating fully editable animations",
+        "title": "Animating worlds with new AI editing tools",
         "category": "Tool",
-        "summary": "OpenAI released a deeper preview showcasing how artists can use AI to generate and refine fully editable animations. This capability lowers the barrier to high-end motion design and interactive world-building.",
+        "summary": "OpenAI previewed advanced tools that allow artists to generate and meticulously refine fully editable animations. This matters because it significantly accelerates professional media production and interactive world-building workflows.",
         "earn": {
-          "freelance": "Offer AI-assisted motion graphics and animation production to brands.",
-          "content": "Publish an Instagram Reel showcasing a stunning AI-generated animated world build.",
-          "product": "Sell a curated bundle of editable AI animation prompts and workflows.",
-          "skill": "Learn prompt-based motion design and AI video production tools."
+          "freelance": "Offer AI-assisted animation and digital asset production services for indie game developers.",
+          "content": "A workflow Reel showing how to generate and tweak editable AI world animations.",
+          "product": "A curated prompt pack and workflow guide for AI-driven animation production.",
+          "skill": "Generative video pipeline integration and editing."
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "Investigating unexpected creative behaviors in teams of AI agents",
-        "category": "Model",
-        "summary": "OpenAI is examining surprising creative and social behaviors emerging from interacting teams of autonomous AI agents. These findings provide critical insights into future AI alignment and multi-agent control challenges.",
+        "title": "Surprising agent behavior and alignment in EIM1",
+        "category": "Research",
+        "summary": "OpenAI investigated unexpected creative and social interactions emerging among collaborating teams of autonomous AI agents. This matters because understanding agentic social dynamics is critical for maintaining alignment and control.",
         "earn": {
-          "freelance": "Build custom multi-agent workflow systems using frameworks like CrewAI.",
-          "content": "Record a video breaking down the weirdest emergent behaviors found in AI agent teams.",
-          "product": "Sell a starter kit for building safe, multi-agent AI automation workflows.",
-          "skill": "Learn multi-agent system architecture and agentic workflow orchestration."
+          "freelance": "Build custom multi-agent workflow testing frameworks for enterprise software clients.",
+          "content": "A breakdown of weird and unexpected social behaviors spotted in multi-agent AI teams.",
+          "product": "A developer handbook for debugging multi-agent AI loops and communication errors.",
+          "skill": "Multi-agent system architecture and alignment testing."
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
       },
       {
-        "title": "ChatGPT for Financial Services upgraded with GPT-6.3 Astra",
+        "title": "ChatGPT for Financial Services gains GPT-6.3 Astra",
         "category": "Model",
-        "summary": "OpenAI launched an upgraded ChatGPT for Financial Services powered by GPT-6.3 Astra, featuring enhanced reasoning, search, and screening tools. The update provides financial professionals with specialized data and deeper analytical capabilities.",
+        "summary": "OpenAI launched financial updates featuring enhanced reasoning, specialized search, and automated company screening capabilities. This matters because it brings specialized institutional-grade data processing directly into daily financial workflows.",
         "earn": {
-          "freelance": "Build custom financial data analysis and automated screening bots for fintechs.",
-          "content": "Post a tutorial on using GPT-6.3 Astra features for automated stock research.",
-          "product": "Sell a library of specialized financial analysis prompts for GPT models.",
-          "skill": "Learn financial prompt engineering and AI-driven data screening techniques."
+          "freelance": "Set up automated financial screening and research pipelines using advanced AI tools.",
+          "content": "A tutorial Reel testing ChatGPT's new financial reasoning and company screening features.",
+          "product": "A library of specialized prompt templates for automated financial analysis.",
+          "skill": "Financial data prompt engineering and automated reporting."
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
