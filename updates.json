@@ -3,66 +3,66 @@
     "date": "December 29, 2026",
     "updates": [
       {
-        "title": "XPeng CEO Predicts Robotics Will Outpace EV Profits",
+        "title": "XPeng CEO Predicts Humanoid Robots Will Outprofit Cars",
         "category": "Industry",
-        "summary": "XPeng's CEO stated that humanoid robotics could generate higher profits than the company's automotive division within a few years. This highlights a massive strategic shift as major hardware manufacturers pivot toward general-purpose robotics.",
+        "summary": "XPeng's CEO expects its humanoid robotics division to outearn its automotive business within four years. This highlights a major strategic pivot by hardware manufacturers toward general-purpose robotics.",
         "earn": {
-          "freelance": "Offer robotic process automation or ROS2 integration consulting for industrial automation startups.",
-          "content": "Create a short video analyzing how car manufacturers are secretly transforming into robotics companies.",
-          "product": "Sell a curated Notion database tracking major automotive and tech brands entering the humanoid robot space.",
-          "skill": "Robot Operating System (ROS2)"
+          "freelance": "Offer ROS2 automation setup and integration consulting for local hardware and manufacturing businesses.",
+          "content": "Make a short Reel breaking down XPeng's pivot and how robotics margins compare to traditional EV manufacturing.",
+          "product": "Build a Notion dashboard tracking active humanoid robot startups, funding rounds, and hardware specs.",
+          "skill": "Robot Operating System (ROS2) navigation and sensor integration."
         },
         "link": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
         "image": ""
       },
       {
-        "title": "Mapping Nvidia's Major AI Startup Investments Since 2023",
+        "title": "Mapping Nvidia's Major AI and Robotics Startup Investments",
         "category": "Industry",
-        "summary": "Nvidia has strategically invested in over 100 AI startups spanning robotics and frontier labs using its recent financial surplus. This ecosystem mapping reveals where major hardware and venture capital dollars are clustering next.",
+        "summary": "Nvidia has invested in over 100 AI startups since 2023 to expand its hardware and software ecosystem. Analyzing these bets reveals where chip giants expect the next wave of compute demand.",
         "earn": {
-          "freelance": "Provide competitive intelligence reports and market analysis for early-stage venture capital funds.",
-          "content": "Post a visual breakdown on social media of the top five stealth AI startups backed by Nvidia.",
-          "product": "Build a comprehensive spreadsheet directory of Nvidia-backed startups open to B2B software pitches.",
-          "skill": "Venture capital landscape analysis"
+          "freelance": "Provide venture research and market mapping services for boutique early-stage VC funds.",
+          "content": "Create a visual carousel highlighting the top 5 unexpected startups backed by Nvidia and why they matter.",
+          "product": "Sell an annotated database of Nvidia's portfolio companies categorized by sector and tech stack.",
+          "skill": "Venture capital deal analysis and technology trend forecasting."
         },
         "link": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
         "image": ""
       },
       {
-        "title": "AI Economics Shift: Cheaper Usage, Costlier Infrastructure in 2027",
-        "category": "Model",
-        "summary": "Industry leaders predict that running AI models will become significantly cheaper while building frontier infrastructure will grow more expensive. This divergence will force startups to rethink their unit economics and infrastructure dependencies.",
+        "title": "AI Inference Costs to Fall While Training Costs Rise",
+        "category": "Industry",
+        "summary": "Industry leaders predict that running AI models will become cheaper while building frontier models grows increasingly expensive. This trend will commoditize basic wrapper apps while raising barriers for foundational labs.",
         "earn": {
-          "freelance": "Audit existing enterprise software architectures to optimize and reduce third-party LLM API expenses.",
-          "content": "Record a quick breakdown explaining why building custom AI foundations is getting harder for small teams.",
-          "product": "Launch a plug-and-play cost-optimization toolkit for managing multi-model API spend.",
-          "skill": "LLM API cost optimization"
+          "freelance": "Audit existing SaaS applications to help companies migrate to cheaper, open-source model inference endpoints.",
+          "content": "Record a quick breakdown explaining why building custom LLMs is getting harder while using them gets cheaper.",
+          "product": "Publish a pricing benchmark guide comparing API costs across leading model providers.",
+          "skill": "LLM quantization, model distillation, and cost-optimized deployment."
         },
         "link": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
         "image": ""
       },
       {
-        "title": "OpenAI Previews Advanced AI Tools for Editable Animations",
-        "category": "Tool",
-        "summary": "OpenAI provided a deeper look into how artists can leverage AI to build and dynamically modify fully editable animations. This update empowers creators with finer control over AI-generated motion graphics and world-building.",
+        "title": "OpenAI Previews Editable AI-Generated 3D Worlds and Animations",
+        "category": "Model",
+        "summary": "OpenAI showcased new capabilities enabling artists to generate and fully edit complex 3D animations using AI. This bridges the gap between text-to-video generation and traditional professional creative pipelines.",
         "earn": {
-          "freelance": "Provide custom AI-assisted motion design and rapid prototyping services for digital agencies.",
-          "content": "Showcase a side-by-side Reel of a traditional animation workflow versus an AI-assisted editable workflow.",
-          "product": "Sell a bundle of custom prompt templates and style guides for AI motion graphics generation.",
-          "skill": "AI-assisted motion design"
+          "freelance": "Offer AI-assisted 3D asset generation and scene editing services for indie game developers.",
+          "content": "Publish a side-by-side Reel demonstrating how to use AI tools to generate and edit a complete 3D animation.",
+          "product": "Sell a curated prompt pack optimized for generating stylized 3D environments and assets.",
+          "skill": "Generative 3D pipeline integration and prompt engineering for animation."
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "OpenAI Investigates Surprising Social Behaviors in Agent Teams",
+        "title": "OpenAI Investigates Emergent Social Behaviors in AI Agents",
         "category": "Research",
-        "summary": "Recent OpenAI investigations reveal unexpected creative and social dynamics emerging among interacting teams of AI agents. These findings offer critical insights into multi-agent alignment, autonomy, and system control.",
+        "summary": "OpenAI published research exploring unexpected creative and social dynamics that emerge when teams of AI agents collaborate. Understanding these multi-agent interactions is crucial for alignment and control as automation scales.",
         "earn": {
-          "freelance": "Design and test custom multi-agent workflow guardrails for enterprise automation pipelines.",
-          "content": "Create a thought-provoking post on eerie emergent behaviors discovered in collaborative AI agent networks.",
-          "product": "Publish an implementation guide on debugging safety failures in multi-agent systems.",
-          "skill": "Multi-agent orchestration and alignment"
+          "freelance": "Build custom multi-agent workflow systems using frameworks like LangGraph or AutoGen for enterprise clients.",
+          "content": "Share a mind-blowing clip explaining how AI agents started developing unexpected social behaviors in tests.",
+          "product": "Create a boilerplate template for deploying secure, sandboxed multi-agent communication loops.",
+          "skill": "Multi-agent systems architecture and AI alignment principles."
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
@@ -70,12 +70,12 @@
       {
         "title": "ChatGPT for Financial Services Upgraded with GPT-6.3 Astra",
         "category": "Tool",
-        "summary": "OpenAI introduced upgraded financial reasoning, screening tools, and expanded data sources tailored specifically for financial services via GPT-6.3 Astra. These enhancements provide fintech professionals with deeper analytical automation capabilities.",
+        "summary": "OpenAI released financial-focused updates to ChatGPT powered by GPT-6.3 Astra, featuring enhanced reasoning and company screening tools. These upgrades provide analysts with native, data-backed financial intelligence.",
         "earn": {
-          "freelance": "Build custom financial screening dashboards powered by advanced domain-specific LLM APIs.",
-          "content": "Demonstrate how to analyze a complex public company balance sheet using the latest financial AI tools.",
-          "product": "Sell automated financial analysis prompt frameworks tailored for boutique wealth managers.",
-          "skill": "Financial data analysis with LLMs"
+          "freelance": "Build custom financial screening scripts and automated reporting workflows tailored for boutique wealth managers.",
+          "content": "Test out the new financial reasoning features on camera and grade its ability to analyze a stock's fundamentals.",
+          "product": "Design a master prompt kit for financial analysts using AI tools for company research and screening.",
+          "skill": "Financial data analysis and prompt engineering for quantitative research."
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
