@@ -3,79 +3,79 @@
     "date": "December 29, 2026",
     "updates": [
       {
-        "title": "AI Economics: Cheaper API Costs and Costlier Infrastructure Ahead",
+        "title": "Nvidia's Major Startup Investments Reveal Future AI Trends",
         "category": "Industry",
-        "summary": "AI founders and investors predict that running AI will become cheaper while building foundational infrastructure grows more expensive by 2027. This shift will compress margins for frontier labs while creating new opportunities for application-layer developers.",
+        "summary": "Nvidia has invested in over 100 AI startups since 2023, spanning foundational AI labs and robotics. This portfolio highlights the semiconductor giant's strategic bets on hardware and software ecosystems.",
         "earn": {
-          "freelance": "Optimize enterprise LLM API usage and token costs to save companies money.",
-          "content": "Break down how falling AI inference costs will impact startup profitability.",
-          "product": "A spreadsheet template for calculating multi-model AI token ROI and infrastructure costs.",
-          "skill": "LLM cost optimization and API architecture."
+          "freelance": "Offer technical scouting and landscape analysis reports on Nvidia-backed startups for angel investors.",
+          "content": "Break down Nvidia's top three robotics investments in a fast-paced Instagram Reel.",
+          "product": "Sell a curated database tracking venture capital investments in AI and robotics startups.",
+          "skill": "Venture capital trend analysis"
+        },
+        "link": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+        "image": ""
+      },
+      {
+        "title": "AI Usage to Get Cheaper and Infrastructure Pricier",
+        "category": "Industry",
+        "summary": "Industry predictions for 2027 point toward cheaper end-user intelligence alongside consolidated, more expensive core infrastructure. This shift will reshape pricing power for frontier labs and alter startup business models.",
+        "earn": {
+          "freelance": "Provide cost-optimization audits for businesses scaling their LLM API usage.",
+          "content": "Post a LinkedIn carousel explaining why AI inference costs are plummeting while training costs soar.",
+          "product": "Launch a pricing calculator spreadsheet for comparing multi-model API operational costs.",
+          "skill": "LLM cost-efficiency optimization"
         },
         "link": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
         "image": ""
       },
       {
-        "title": "AI Coding Tools Increase Demand for Cybersecurity Patching",
+        "title": "AI Shift Creates New Demands for Cybersecurity Defense",
         "category": "Industry",
-        "summary": "While AI code generation is reshaping junior programming roles, it is simultaneously introducing unique security vulnerabilities at scale. This dynamic is driving a surge in demand for specialized cybersecurity talent to audit and patch AI-generated code.",
+        "summary": "While AI is altering junior programming roles, it is simultaneously driving up demand for security professionals to patch vulnerabilities. Workers must adapt to defending automated code bases against new attack vectors.",
         "earn": {
-          "freelance": "Offer AI-generated code security audits and vulnerability patching for startups.",
-          "content": "A short video exposing the most common security bugs hidden in AI-written code.",
-          "product": "A checklist guide for securing LLM-generated code bases before deployment.",
-          "skill": "AI code vulnerability assessment and secure coding practices."
+          "freelance": "Offer AI-generated code vulnerability assessments for early-stage web apps.",
+          "content": "Share a TikTok demonstrating how automated coding tools introduce subtle security flaws.",
+          "product": "Create an automated security checklist template for AI-assisted code reviews.",
+          "skill": "AI application security auditing"
         },
-        "link": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+        "link": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-more-security-holes-to-patch/",
         "image": ""
       },
       {
-        "title": "Using Perplexity Metrics to Benchmark Frontier AI Capabilities",
-        "category": "Research",
-        "summary": "OpenAI highlights perplexity scoring as a method to accurately measure and constrain the capabilities of frontier AI models. However, researchers note inherent blind spots that require careful calibration when tracking model progress.",
-        "earn": {
-          "freelance": "Set up custom evaluation pipelines for benchmarking open-source LLM performance.",
-          "content": "Explain how perplexity benchmarks actually work in plain English.",
-          "product": "A Python toolkit for automating model capability tracking and evaluation.",
-          "skill": "LLM benchmarking and evaluation methodologies."
-        },
-        "link": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-        "image": ""
-      },
-      {
-        "title": "OpenAI Previews Editable AI-Generated World Animation",
+        "title": "OpenAI Previews Editable AI Animation Tools for Artists",
         "category": "Tool",
-        "summary": "OpenAI released a preview showcasing how artists can leverage AI to generate and finely edit complex animations. This tool bridges the gap between generative video and traditional creative control.",
+        "summary": "OpenAI shared a preview of how artists can use AI to generate and refine fully editable animations. This update bridges the gap between generative video and traditional creative production pipelines.",
         "earn": {
-          "freelance": "Produce custom AI-animated assets and scenes for indie game developers.",
-          "content": "A side-by-side Reel testing the editability of OpenAI's new animation workflow.",
-          "product": "A starter pack of prompt presets for generative animation pipelines.",
-          "skill": "Generative video editing and AI-assisted animation control."
+          "freelance": "Provide custom AI animation pipeline setup and training for independent creators.",
+          "content": "Publish a YouTube Shorts tutorial comparing standard video generation with editable AI animation.",
+          "product": "Sell a preset workflow guide for integrating AI video tools into professional motion design.",
+          "skill": "AI-assisted motion graphics"
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "OpenAI Investigates Unexpected Agent Behaviors in Teams",
+        "title": "OpenAI Investigates Surprising Social Behaviors in AI Agents",
         "category": "Research",
-        "summary": "OpenAI is examining surprising creative and social dynamics emerging within collaborative networks of AI agents. These findings offer critical insights into multi-agent alignment, autonomy, and system control.",
+        "summary": "Recent investigations into teams of AI agents reveal unexpected creative and social behaviors. These findings provide critical insights into future AI alignment and multi-agent control mechanisms.",
         "earn": {
-          "freelance": "Design and troubleshoot multi-agent automation workflows for businesses.",
-          "content": "A breakdown of the weirdest emergent behaviors spotted in multi-agent AI tests.",
-          "product": "A blueprint guide for setting up safe multi-agent swarm architectures.",
-          "skill": "Multi-agent system orchestration and alignment testing."
+          "freelance": "Design custom multi-agent testing environments for developers building autonomous workflows.",
+          "content": "Create an X (Twitter) thread breaking down weird emergent behaviors in multi-agent systems.",
+          "product": "Build a starter kit for testing agent-to-agent communication protocols safely.",
+          "skill": "Multi-agent system alignment"
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
       },
       {
-        "title": "ChatGPT for Financial Services Upgraded with GPT-6.3 Astra",
+        "title": "ChatGPT for Financial Services Updates With GPT-6.3 Astra",
         "category": "Model",
-        "summary": "OpenAI launched an upgraded ChatGPT for Financial Services powered by GPT-6.3 Astra, featuring advanced reasoning and enhanced search tools. These updates provide financial institutions with deeper data access and streamlined company screening workflows.",
+        "summary": "OpenAI launched an upgraded ChatGPT for Financial Services powered by GPT-6.3 Astra. The system introduces enhanced financial reasoning, improved data search, and robust company screening tools.",
         "earn": {
-          "freelance": "Build custom financial analysis workflows using advanced LLM search APIs.",
-          "content": "Demonstrate how the new financial reasoning features outperform older models.",
-          "product": "A ready-to-use prompt library for automated financial research and screening.",
-          "skill": "Financial data integration and advanced prompt engineering for finance."
+          "freelance": "Build custom financial data analysis dashboards using advanced LLM APIs.",
+          "content": "Record a LinkedIn video testing the financial reasoning capabilities of GPT-6.3 Astra.",
+          "product": "Sell specialized financial prompt engineering templates for institutional analysts.",
+          "skill": "Financial data prompt engineering"
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
