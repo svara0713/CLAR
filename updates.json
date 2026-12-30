@@ -3,79 +3,79 @@
     "date": "December 30, 2026",
     "updates": [
       {
-        "title": "Meta's Private AI Realities Contrast Public Narrative",
+        "title": "Meta's Private AI Realities Differ From Public Pitch",
         "category": "Industry",
-        "summary": "Internal leaks reveal that Meta's leadership holds a much more cautious view of AI's timeline than their public marketing suggests. This disconnect highlights growing internal friction within major tech labs regarding the true limitations and scaling bottlenecks of current LLMs.",
+        "summary": "Internal leaks reveal Meta's top executives hold a more cautious private outlook on AI than their public marketing suggests. This discrepancy highlights growing industry tension between commercial hype and the pragmatic limits of scaling current models.",
         "earn": {
-          "freelance": "Audit corporate AI strategies to identify unrealistic vendor claims vs. actual model limitations.",
-          "content": "A short video breaking down the gap between tech CEO PR statements and leaked internal memos.",
-          "product": "A due-diligence checklist for companies evaluating enterprise AI investments.",
-          "skill": "Enterprise AI risk assessment and capabilities auditing."
+          "freelance": "Offer AI strategy audits to help companies separate marketing hype from realistic implementation costs.",
+          "content": "A short-form video breaking down the gap between public AI marketing and private tech executive warnings.",
+          "product": "A practical checklist for evaluating enterprise AI vendor claims versus actual capabilities.",
+          "skill": "Enterprise AI risk assessment"
         },
         "link": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
         "image": ""
       },
       {
-        "title": "TechCrunch Reviews Top Cybersecurity and AI Scoops of 2026",
+        "title": "TechCrunch Reviews Top Cybersecurity and AI Scoops",
         "category": "Industry",
-        "summary": "TechCrunch published its standout investigative pieces from 2026, spanning artificial intelligence, defense tech, and autonomous vehicles. These reports offer a retrospective look at the regulatory and technological shifts that shaped the year's tech landscape.",
+        "summary": "TechCrunch published a retrospective of its most impactful investigative journalism covering AI, defense, and venture capital. These investigative reports map out critical shifts in technology policy and corporate strategy over the past year.",
         "earn": {
-          "freelance": "Compile custom industry intelligence reports for early-stage startup founders.",
-          "content": "A breakdown of the top 3 tech policy trends that defined the past year.",
-          "product": "A curated database of major 2026 tech policy shifts and funding trends.",
-          "skill": "Tech trend forecasting and market research synthesis."
+          "freelance": "Provide media monitoring and trend-scouting reports for niche tech newsletters.",
+          "content": "A LinkedIn carousel summarizing the top three most disruptive tech trends uncovered by journalists this year.",
+          "product": "A curated database of major AI policy shifts and venture capital movements.",
+          "skill": "Tech industry trend analysis"
         },
         "link": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
         "image": ""
       },
       {
-        "title": "XPeng CEO Predicts Humanoid Robotics Will Surpass Car Profits",
+        "title": "XPeng CEO Predicts Humanoid Robots Will Outprofit Cars",
         "category": "Industry",
-        "summary": "The CEO of XPeng predicts that humanoid robotics will outpace the profitability of the company's core automotive business within a few years. This signals an aggressive strategic pivot by hardware manufacturers toward general-purpose embodied AI.",
+        "summary": "The founder of XPeng projects that humanoid robotics will outearn the company's core automotive business within a few years. This signals a major strategic pivot for hardware manufacturers betting heavily on embodied AI.",
         "earn": {
-          "freelance": "Consult for hardware startups on integrating basic computer vision into physical prototypes.",
-          "content": "A video analyzing why EV companies are aggressively pivoting into humanoid robotics.",
-          "product": "A market overview report on the emerging humanoid robotics supply chain.",
-          "skill": "Embodied AI hardware-software integration fundamentals."
+          "freelance": "Consult for hardware startups on integrating basic computer vision and robotics software.",
+          "content": "A Reel analyzing why automotive giants are aggressively pivoting capital into humanoid robotics.",
+          "product": "A market entry guide for software developers looking to build apps for robotics platforms.",
+          "skill": "Embodied AI market analysis"
         },
         "link": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
         "image": ""
       },
       {
-        "title": "OpenAI Previews Editable AI Animation Tools for Artists",
-        "category": "Tool",
-        "summary": "OpenAI showcased new capabilities allowing creators to generate and finely edit fully realized animations using AI. This update bridges the gap between text-to-video generation and traditional professional production workflows.",
+        "title": "OpenAI Previews Editable AI-Generated 3D Animations",
+        "category": "Model",
+        "summary": "OpenAI shared a deeper preview allowing artists to generate and directly edit complex 3D animations using AI. This capability bridges the gap between raw generative output and professional production workflows.",
         "earn": {
-          "freelance": "Offer rapid AI-assisted storyboarding and animation prototyping for indie creators.",
-          "content": "A side-by-side workflow demo showing how to edit AI-generated character animations.",
-          "product": "A pre-configured prompt pack optimized for consistent AI character animation.",
-          "skill": "AI video generation pipeline management and frame-level editing."
+          "freelance": "Offer AI-assisted 3D asset generation and refinement for indie game studios.",
+          "content": "A timelapse video showing how to generate and tweak a complex 3D character animation in minutes.",
+          "product": "A preset pack of optimized prompts and node graphs for AI animation pipelines.",
+          "skill": "Generative 3D pipeline management"
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "OpenAI Investigates Emergent Social Behaviors in Multi-Agent Teams",
+        "title": "OpenAI Investigates Unexpected Agent Collaboration Behaviors",
         "category": "Research",
-        "summary": "OpenAI published research exploring unexpected creative and social interactions observed when multiple AI agents collaborate. Understanding these emergent dynamics is critical for maintaining alignment and control in autonomous multi-agent systems.",
+        "summary": "OpenAI published findings on surprising creative and social behaviors emerging within autonomous teams of AI agents. Understanding these interactions is crucial for improving agent alignment, safety, and multi-agent control.",
         "earn": {
-          "freelance": "Set up multi-agent automation workflows using frameworks like LangGraph or CrewAI.",
-          "content": "An explanation of how AI agents start developing unexpected behaviors when left to collaborate.",
-          "product": "A template library for safe, guardrailed multi-agent workflow orchestration.",
-          "skill": "Multi-agent system alignment and protocol design."
+          "freelance": "Build custom multi-agent workflow automations for small businesses using frameworks like CrewAI.",
+          "content": "An explainer video showcasing weird and unexpected things that happen when multiple AI agents talk to each other.",
+          "product": "A starter template for safely orchestrating multi-agent LLM workflows.",
+          "skill": "Multi-agent system architecture"
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
       },
       {
-        "title": "OpenAI Launches ChatGPT for Financial Services Powered by GPT-6.3 Astra",
-        "category": "Model",
-        "summary": "OpenAI introduced a specialized financial variant of ChatGPT powered by GPT-6.3 Astra, featuring enhanced reasoning, company screening, and deep search tools. This upgrade provides financial professionals with institutional-grade data analysis natively inside the chat interface.",
+        "title": "OpenAI Launches ChatGPT for Financial Services With GPT-6.3 Astra",
+        "category": "Tool",
+        "summary": "OpenAI released an updated financial services version of ChatGPT powered by GPT-6.3 Astra, featuring advanced reasoning and company screening tools. This upgrade equips financial professionals with deeper, data-backed analytical capabilities.",
         "earn": {
-          "freelance": "Build custom financial data extraction pipelines utilizing advanced LLM APIs.",
-          "content": "A tutorial on using new AI financial reasoning tools for automated stock screening.",
-          "product": "A suite of prompt engineering templates tailored for financial analysts and investors.",
-          "skill": "Financial data parsing and prompt engineering for numeric reasoning."
+          "freelance": "Set up custom financial data analysis pipelines using advanced LLM APIs for boutique firms.",
+          "content": "A tutorial demonstrating how to use new AI financial screening tools for stock research.",
+          "product": "A cheat sheet of advanced prompt templates tailored for financial analysts.",
+          "skill": "Financial LLM integration"
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
