@@ -3,79 +3,79 @@
     "date": "December 31, 2026",
     "updates": [
       {
-        "title": "Disabling AI Pop-ups in Google Docs",
-        "category": "Tool",
-        "summary": "Google Docs now includes options to disable persistent Gemini writing assistant pop-ups. This helps users reclaim clean writing workspace interfaces without unwanted AI distractions.",
+        "title": "The AI Graveyard: Tracking Failed Startups and Projects",
+        "category": "Industry",
+        "summary": "TechCrunch published a running list of high-profile AI project failures, including delayed assistant rollouts and missed product launches. Studying these missteps helps developers identify market traps and avoid repeating costly strategic errors.",
         "earn": {
-          "freelance": "Offer workspace configuration audits to help corporate teams clean up distracting software UI integrations.",
-          "content": "Post a quick 30-second video demonstrating how to disable annoying AI prompts in Google Docs.",
-          "product": "Sell a minimalist checklist guide for optimizing distraction-free digital workspaces.",
-          "skill": "UI preference management and software environment customization."
+          "freelance": "Offer AI product validation audits for early-stage founders to spot structural flaws before launch.",
+          "content": "Post a breakdown Reel analyzing why a major hyped AI feature ultimately failed.",
+          "product": "Sell a Notion template for pre-launch AI startup risk and feasibility assessment.",
+          "skill": "Product risk analysis"
+        },
+        "link": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+        "image": ""
+      },
+      {
+        "title": "How to Disable Gemini Pop-Ups in Google Docs",
+        "category": "Tool",
+        "summary": "A practical guide outlines the exact steps users can take to disable persistent AI writing assistant prompts in Google Docs. This addresses growing user fatigue around unsolicited software interfaces.",
+        "earn": {
+          "freelance": "Set up distraction-free, streamlined workspace environments for enterprise teams.",
+          "content": "Share a quick 15-second screen recording showing how to clean up intrusive software UI elements.",
+          "product": "Sell a concise PDF cheat sheet for decluttering modern workplace productivity apps.",
+          "skill": "UI customization"
         },
         "link": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
         "image": ""
       },
       {
-        "title": "Meta's Internal AI Realities Revealed",
+        "title": "Internal Discrepancies Emerge in Meta's AI Strategy",
         "category": "Industry",
-        "summary": "Internal disclosures reveal a stark contrast between Meta's public AI optimism and private executive warnings. This highlights growing internal pressures and realism regarding current AI limitations and scaling costs.",
+        "summary": "Public optimism from Meta contrasts sharply with private internal assessments shared by its chief AI leadership. Understanding these internal conflicts offers insight into the actual engineering and scaling bottlenecks facing major tech labs.",
         "earn": {
-          "freelance": "Provide strategic tech market research reports for investors tracking enterprise AI spending.",
-          "content": "Break down the gap between public AI hype and private industry sentiment in a LinkedIn carousel.",
-          "product": "Build a curated database tracking discrepancies in corporate AI claims versus financial realities.",
-          "skill": "Tech industry trend analysis and enterprise risk assessment."
+          "freelance": "Provide competitive intelligence reports on AI enterprise infrastructure spending to investors.",
+          "content": "Create a carousel post contrasting public tech hype with private enterprise realities.",
+          "product": "Sell a curated database tracking executive movements and strategic pivots in top AI labs.",
+          "skill": "Market research"
         },
         "link": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
         "image": ""
       },
       {
-        "title": "Top Tech and AI Scoops of 2026",
-        "category": "Industry",
-        "summary": "Tech journalists highlight major investigative scoops spanning AI, cybersecurity, EVs, and venture capital from the past year. These stories underline critical accountability shifts across the technology sector.",
-        "earn": {
-          "freelance": "Offer newsletter content curation and summary services for busy technology executives.",
-          "content": "Create an engaging thread summarizing the top five tech controversies that shaped the year.",
-          "product": "Sell an annual archive database of major tech policy shifts and venture capital movements.",
-          "skill": "Investigative technology research and industry trend synthesis."
-        },
-        "link": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
-        "image": ""
-      },
-      {
-        "title": "OpenAI Previews Editable AI Animation Tools",
+        "title": "OpenAI Previews Editable AI Animation Tools for Artists",
         "category": "Model",
-        "summary": "OpenAI released a deep preview demonstrating how artists can generate and fully edit complex animations using AI. This bridges the gap between automated generation and precise creative control.",
+        "summary": "OpenAI showcased a deeper preview of tools that allow creators to generate and finely edit fully interactive animations. This bridges the gap between generative text-to-video and traditional granular animation control.",
         "earn": {
-          "freelance": "Offer custom AI-generated animation asset creation for indie game developers and creators.",
-          "content": "Publish a before-and-after Reel showing raw AI animation generation refined into polished assets.",
-          "product": "Sell a curated bundle of AI animation prompt templates and workflow guidelines.",
-          "skill": "Generative video editing and AI-assisted multimedia design pipelines."
+          "freelance": "Offer AI-assisted rapid prototyping and storyboard generation for indie animation studios.",
+          "content": "Publish a before-and-after Reel showing a rough text prompt transformed into a polished animation.",
+          "product": "Sell a pack of specialized prompts and workflow presets for AI animation pipelines.",
+          "skill": "Generative video editing"
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "Investigating Unexpected Multi-Agent AI Behaviors",
+        "title": "OpenAI Investigates Unexpected Behaviors in Multi-Agent Systems",
         "category": "Research",
-        "summary": "OpenAI explores surprising creative and social dynamics emerging within collaborative networks of autonomous AI agents. Understanding these interactions is crucial for improving agent alignment and safety control.",
+        "summary": "Recent investigations into teams of interacting AI agents revealed surprising creative and social dynamics. These findings are crucial for improving safety alignment and control mechanisms in autonomous multi-agent networks.",
         "earn": {
-          "freelance": "Consult for startups on implementing multi-agent system safety and governance frameworks.",
-          "content": "Explain weird emergent AI agent behaviors in a simple, highly visual explanatory short video.",
-          "product": "Develop a lightweight framework template for testing multi-agent system safety boundaries.",
-          "skill": "Multi-agent systems architecture and AI alignment methodology."
+          "freelance": "Consult on agent architecture design and failure-mode testing for automation startups.",
+          "content": "Break down a weird or unexpected autonomous agent behavior in a short explainer video.",
+          "product": "Sell a framework checklist for auditing multi-agent system safety and alignment.",
+          "skill": "Multi-agent orchestration"
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
       },
       {
-        "title": "ChatGPT Introduces Financial Services Upgrades",
+        "title": "OpenAI Launches Financial Services ChatGPT with GPT-6.3 Astra",
         "category": "Tool",
-        "summary": "OpenAI launched specialized financial tools powered by GPT-6.3 Astra, featuring advanced reasoning and company screening capabilities. These enhancements deliver more reliable, domain-specific data analysis for financial professionals.",
+        "summary": "OpenAI introduced an upgraded financial services ChatGPT powered by GPT-6.3 Astra, featuring enhanced reasoning and specialized company screening tools. This upgrade provides institutional-grade data access and analysis directly within a conversational interface.",
         "earn": {
-          "freelance": "Build custom automated financial research workflows using advanced LLM reasoning APIs.",
-          "content": "Demonstrate how to run a automated company financial screen using the latest AI models.",
-          "product": "Sell specialized prompt templates and financial analysis automation scripts.",
-          "skill": "Financial data parsing and vertical-specific prompt engineering."
+          "freelance": "Build custom financial data workflows and automated screening prompts for boutique advisory firms.",
+          "content": "Demonstrate how to analyze a public stock portfolio using advanced AI reasoning tools.",
+          "product": "Sell a bundle of pre-tested prompt templates for financial analysis and equity research.",
+          "skill": "Financial prompt engineering"
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
