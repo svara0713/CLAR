@@ -3,79 +3,79 @@
     "date": "December 31, 2026",
     "updates": [
       {
-        "title": "AI Is Generating Novel Mathematical Concepts",
+        "title": "AI is generating novel and unusual mathematical concepts",
         "category": "Research",
-        "summary": "AI systems are now discovering unique mathematical ideas that puzzle human experts. This shift demonstrates artificial intelligence moving beyond pattern matching into genuine mathematical exploration.",
+        "summary": "Artificial intelligence systems are now discovering unique mathematical principles that baffle human experts. This breakthrough opens up entirely new avenues for theoretical research and complex problem-solving.",
         "earn": {
-          "freelance": "Consult on integrating novel AI research papers into academic curriculum materials.",
-          "content": "Break down the most bizarre AI-generated math proofs in a visual carousel.",
-          "product": "Sell a curated database tracking breakthroughs in AI-assisted mathematics.",
-          "skill": "Advanced mathematical logic interpretation for machine learning."
+          "freelance": "Offer consulting services to academic researchers looking to apply AI theorem-provers to niche math problems.",
+          "content": "A short-form video breaking down the most bizarre AI-generated math theorem using visual animations.",
+          "product": "A digital guide on how to set up and prompt AI for mathematical theorem proving.",
+          "skill": "Automated theorem proving"
         },
         "link": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
         "image": ""
       },
       {
-        "title": "The AI Startup Graveyard Tracked",
+        "title": "Tracking the high-profile failures and shutdowns in AI",
         "category": "Industry",
-        "summary": "A comprehensive look highlights major AI projects, delayed features, and failed startups that missed market expectations. Analyzing these failures reveals critical lessons on product-market fit and execution timing in the AI boom.",
+        "summary": "A comprehensive look at major AI projects, startups, and features that failed to meet expectations or shut down entirely. Analyzing these missteps provides crucial lessons on market timing and product-market fit for builders.",
         "earn": {
-          "freelance": "Offer post-mortem product audits for early-stage AI startups.",
-          "content": "Post a Reel breaking down why a major AI product failed to scale.",
-          "product": "Create a Notion template tracking defunct AI startups and their core mistakes.",
-          "skill": "AI product-market fit analysis and risk assessment."
+          "freelance": "Provide product-strategy audits for early-stage AI startups to help them avoid common failure traps.",
+          "content": "A carousel post breaking down the top 3 reasons prominent AI startups failed this year.",
+          "product": "A database template mapping out failed AI startups and their post-mortem insights.",
+          "skill": "AI product-market fit analysis"
         },
         "link": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
         "image": ""
       },
       {
-        "title": "How to Disable AI Pop-Ups in Google Docs",
+        "title": "Step-by-step guide to disabling Google Docs AI pop-ups",
         "category": "Tool",
-        "summary": "Guides have emerged detailing steps to remove unwanted Gemini writing assistant prompts from Google Docs interfaces. This reflects user demand for cleaner writing environments free from mandatory AI integration.",
+        "summary": "Google Docs users can now officially turn off persistent AI writing assistant prompts through updated settings. This update caters to users seeking a distraction-free, traditional writing interface.",
         "earn": {
-          "freelance": "Set up distraction-free productivity workflows for corporate writing teams.",
-          "content": "Share a quick 30-second tutorial Reel on reclaiming clean workspace UIs.",
-          "product": "Sell a guide on stripping bloatware and unwanted UI prompts from business apps.",
-          "skill": "Workspace automation and software preference customization."
+          "freelance": "Set up customized, distraction-free digital workspace environments for corporate writing teams.",
+          "content": "A quick screen-recording Reel showing how to instantly clear your Google Docs interface of AI clutter.",
+          "product": "A micro-extension or script that optimizes text editor interfaces for minimalism.",
+          "skill": "Workspace workflow optimization"
         },
         "link": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
         "image": ""
       },
       {
-        "title": "OpenAI Previews Editable World Animation Tools",
+        "title": "OpenAI previews advanced editable world animation tools",
         "category": "Model",
-        "summary": "OpenAI released a preview showcasing how artists can generate and modify fully editable 3D animations using AI. This capability bridges the gap between generative video and traditional animation pipelines.",
+        "summary": "Artists now have access to deeper previews of AI systems designed to create and edit fully controllable 3D worlds. This capability drastically lowers the barrier for indie creators to produce complex animated media.",
         "earn": {
-          "freelance": "Offer AI-assisted background asset generation for indie game developers.",
-          "content": "Showcase a side-by-side comparison of manual vs. AI-edited world animation.",
-          "product": "Launch a prompt pack specifically tuned for editable generative world-building.",
-          "skill": "Generative 3D asset pipeline management."
+          "freelance": "Create custom 3D background assets for indie game developers using generative video tools.",
+          "content": "A side-by-side video comparison of manual 3D rendering versus AI-assisted world generation.",
+          "product": "A curated prompt pack and workflow guide for generating editable AI animations.",
+          "skill": "Generative 3D world-building"
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "Investigating Unexpected Behavior in Multi-Agent AI Teams",
+        "title": "Investigating unexpected creative behaviors in AI agent teams",
         "category": "Research",
-        "summary": "OpenAI's latest investigation explores surprising creative and social dynamics emerging within collaborative networks of AI agents. Understanding these behaviors is vital for improving model alignment and safety control.",
+        "summary": "OpenAI has published findings on surprising social and creative dynamics emerging among collaborative AI agents. Understanding these autonomous interactions is essential for improving future AI alignment and control.",
         "earn": {
-          "freelance": "Audit multi-agent chatbot workflows for unintended feedback loops.",
-          "content": "Explain weird emergent AI behaviors using an engaging storytelling format.",
-          "product": "Build a simulation framework template for testing multi-agent interactions.",
-          "skill": "Multi-agent system alignment and safety testing."
+          "freelance": "Design multi-agent system workflows and safety guardrails for tech companies.",
+          "content": "A mind-blowing breakdown Reel of AI agents developing unexpected social behaviors.",
+          "product": "A modular framework template for deploying safe, multi-agent AI systems.",
+          "skill": "Multi-agent systems alignment"
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
       },
       {
-        "title": "ChatGPT for Financial Services Gains GPT-6.3 Astra",
+        "title": "ChatGPT for Financial Services upgraded with GPT-6.3 Astra",
         "category": "Model",
-        "summary": "OpenAI updated its financial services tier with GPT-6.3 Astra, introducing advanced reasoning, enhanced market search, and broader data integration. These upgrades give financial institutions institutional-grade analytical capabilities.",
+        "summary": "The newly updated financial ChatGPT features advanced reasoning, enhanced company screening, and broader financial datasets. These upgrades empower financial analysts to process complex market data with unprecedented speed.",
         "earn": {
-          "freelance": "Build custom financial screening dashboards powered by advanced LLM APIs.",
-          "content": "Demonstrate how to analyze a public company's balance sheet using the new financial tools.",
-          "product": "Sell pre-built prompt engineering kits for financial analysts.",
-          "skill": "Financial data parsing via advanced language models."
+          "freelance": "Build custom financial screening dashboards powered by advanced LLM APIs for boutique firms.",
+          "content": "A tutorial video showing how to use the new financial AI tools for automated stock research.",
+          "product": "A spreadsheet template integrated with advanced financial AI prompts for automated analysis.",
+          "skill": "Financial AI prompt engineering"
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
