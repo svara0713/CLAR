@@ -5,77 +5,77 @@
       {
         "title": "Disabling unwanted AI pop-ups in Google Docs",
         "category": "Tool",
-        "summary": "A quick guide outlines the steps needed to turn off intrusive Gemini writing prompts inside Google Docs. Managing unwanted interface clutter helps users maintain a streamlined, distraction-free writing environment.",
+        "summary": "TechCrunch published a guide explaining how users can disable persistent Gemini writing assistant pop-ups in Google Docs. This highlights the growing user fatigue surrounding intrusive UI integrations of generative AI features.",
         "earn": {
-          "freelance": "Offer remote tech-support services to optimize enterprise workspace settings and remove unwanted productivity tools.",
-          "content": "Post a 30-second screen recording showing exactly how to silence annoying AI pop-ups in seconds.",
-          "product": "Sell a minimalist PDF checklist for decluttering modern workplace software and web extensions.",
-          "skill": "UI configuration and workspace customization"
+          "freelance": "Offer a corporate IT setup service to clean up and optimize employee workspace software configurations.",
+          "content": "Create a 30-second Reel demonstrating how to silence annoying productivity tool pop-ups in one click.",
+          "product": "Sell a comprehensive checklist guide on decluttering enterprise software notification settings.",
+          "skill": "UI/UX optimization and software preference management."
         },
         "link": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
         "image": ""
       },
       {
-        "title": "Meta's internal AI reality contrasts public narrative",
+        "title": "Meta executive reveals private concerns over public AI narrative",
         "category": "Industry",
-        "summary": "Private statements from Meta's leadership reveal a starkly different internal outlook on AI compared to their public marketing. This highlights the growing gap between commercial hype and the pragmatic engineering challenges faced by tech giants.",
+        "summary": "Private statements from Meta's leadership contrast sharply with the company's publicly optimistic marketing regarding artificial intelligence progress. This reveals the internal reality checks happening behind closed doors among major tech executives.",
         "earn": {
-          "freelance": "Provide competitive intelligence reports analyzing corporate AI strategies for mid-sized tech startups.",
-          "content": "Create a carousel breaking down the hidden technical challenges major labs face behind closed doors.",
-          "product": "Sell a quarterly brief summarizing industry shifts and executive sentiment in the AI sector.",
-          "skill": "Tech market analysis and trend forecasting"
+          "freelance": "Provide executive summary briefs on tech industry market trends for investors and startup founders.",
+          "content": "Post a LinkedIn carousel breaking down the gap between tech marketing hype and internal corporate realities.",
+          "product": "Sell a curated database tracking public claims versus private statements of top AI labs.",
+          "skill": "Tech industry analysis and critical market research."
         },
         "link": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
         "image": ""
       },
       {
-        "title": "Top investigative tech scoops of 2026 reviewed",
+        "title": "TechCrunch highlights top investigative scoops of 2026",
         "category": "Industry",
-        "summary": "TechCrunch compiled its most impactful investigative stories spanning cybersecurity, defense, autonomous vehicles, and artificial intelligence. These reports underscore how critical journalism exposes the intersection of policy, security, and emerging technology.",
+        "summary": "TechCrunch compiled its most impactful investigative journalism pieces spanning artificial intelligence, cybersecurity, and venture capital from 2026. These stories showcase the critical role independent reporting plays in holding tech giants accountable.",
         "earn": {
-          "freelance": "Offer newsletter curation and content summarization services for niche industry publications.",
-          "content": "Share a thread ranking the wildest tech controversies and breakthroughs revealed over the past year.",
-          "product": "Sell a curated database tracking major regulatory investigations into top artificial intelligence firms.",
-          "skill": "Research synthesis and investigative sourcing"
+          "freelance": "Offer background research and OSINT dossier compilation for independent journalists or creators.",
+          "content": "Record a short video reviewing the biggest tech scandals and breakthroughs of the past year.",
+          "product": "Build a searchable archive template of major industry news categorized by vertical.",
+          "skill": "Open-source intelligence gathering and investigative research."
         },
         "link": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
         "image": ""
       },
       {
-        "title": "OpenAI previews editable AI animation tools",
+        "title": "OpenAI previews advanced AI-driven world animation tools",
         "category": "Model",
-        "summary": "OpenAI showcased a deeper preview of generative tools designed to help artists create and fully edit animations. This capability lowers the barrier to complex visual design and opens new workflows for digital creators.",
+        "summary": "OpenAI released a deep preview demonstrating how artists can leverage artificial intelligence to generate and refine fully editable animations. This tool bridges the gap between generative media creation and granular creative control.",
         "earn": {
-          "freelance": "Provide custom motion graphics and AI-assisted animation design for independent brands and creators.",
-          "content": "Publish a before-and-after video demonstrating a fully generated, editable animated scene.",
-          "product": "Sell a starter pack of custom prompts and project files for AI-assisted motion design.",
-          "skill": "Generative video prompting and workflow integration"
+          "freelance": "Offer custom AI-generated animation asset creation for indie game developers and creators.",
+          "content": "Showcase a side-by-side timelapse of raw AI animation vs. manually edited final output on TikTok.",
+          "product": "Sell a starter pack of prompt frameworks optimized for generative video editors.",
+          "skill": "Generative video editing and AI prompt engineering for media."
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "Investigating unexpected creative behavior in AI agents",
+        "title": "OpenAI investigates surprising creative behavior in AI agents",
         "category": "Research",
-        "summary": "OpenAI examined surprising social and creative dynamics emerging within teams of autonomous AI agents. Understanding these multi-agent interactions is crucial for improving safety, control, and system alignment.",
+        "summary": "OpenAI published findings on unexpected social and creative dynamics emerging within teams of autonomous AI agents. Understanding these behavioral anomalies is crucial for improving agent alignment and system control.",
         "earn": {
-          "freelance": "Consult on agentic workflow safety and guardrail implementation for early-stage software startups.",
-          "content": "Break down weird emergent behaviors in AI agent teams using an engaging, story-driven short video.",
-          "product": "Sell a testing framework checklist for auditing multi-agent LLM systems against unexpected behavior.",
-          "skill": "Multi-agent systems architecture and AI safety"
+          "freelance": "Consult for startups on safety guardrails and multi-agent workflow architecture.",
+          "content": "Explain weird emergent AI behaviors in a conversational, high-retention video essay.",
+          "product": "Publish a whitepaper template for conducting safety and alignment audits on LLM agents.",
+          "skill": "AI safety alignment and multi-agent systems design."
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
       },
       {
-        "title": "ChatGPT introduces advanced financial services updates",
-        "category": "Tool",
-        "summary": "OpenAI launched an upgraded financial services platform powered by GPT-6.3 Astra, featuring enhanced reasoning and screening tools. These specialized upgrades allow financial institutions to process complex data and execute deep market searches efficiently.",
+        "title": "ChatGPT for Financial Services upgraded with GPT-6.3 Astra",
+        "category": "Model",
+        "summary": "OpenAI launched an upgraded version of ChatGPT tailored for financial services, powered by the new GPT-6.3 Astra model. The update introduces advanced financial reasoning, enhanced search capabilities, and automated company screening tools.",
         "earn": {
-          "freelance": "Build custom financial data extraction pipelines utilizing advanced LLM reasoning APIs.",
-          "content": "Review how the new financial reasoning models compare to traditional equity research workflows.",
-          "product": "Sell a template library of specialized financial prompt chains for market analysis.",
-          "skill": "Financial data analysis and LLM tool integration"
+          "freelance": "Build custom financial data analysis pipelines and automated screening dashboards for boutique firms.",
+          "content": "Demonstrate how to automate stock research and financial screening using specialized LLM prompts.",
+          "product": "Sell a plug-and-play financial analysis prompt library for business analysts.",
+          "skill": "Financial data analysis and domain-specific prompt engineering."
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
