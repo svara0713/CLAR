@@ -450,7 +450,7 @@
       transition: max-height 0.4s var(--ease-out-expo), opacity 0.3s ease, margin-top 0.3s ease;
     }
     .angles-panel.open {
-      max-height: 360px;
+      max-height: 900px;
       opacity: 1;
       margin-top: 12px;
     }
@@ -729,6 +729,42 @@
     </div>
   </div>
 
+  <!-- ==================== EARN ANGLE DETAILS MODAL ==================== -->
+<div id="angle-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/25 flex items-center justify-center p-4">
+  <div class="modal-card w-full max-w-lg bg-white rounded-2xl border border-[#e8e8ec] shadow-2xl p-6 max-h-[85vh] overflow-y-auto">
+    <div class="flex items-start justify-between gap-3 mb-4">
+      <div>
+        <span id="angle-modal-type" class="inline-block text-[10px] font-semibold uppercase tracking-wider text-[#1d4ed8] bg-[#eff6ff] border border-[#bfdbfe] rounded-md px-2 py-0.5 mb-2">
+          Freelance
+        </span>
+        <h4 id="angle-modal-title" class="text-base font-semibold text-[#111113] leading-snug">Brief Title</h4>
+      </div>
+      <button
+        type="button"
+        id="angle-modal-close"
+        aria-label="Close angle details"
+        class="p-1.5 rounded-lg text-[#6e6e77] hover:text-[#111113] hover:bg-[#fafafa] cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="angle-modal-body" class="space-y-4 text-xs text-[#3f3f46] leading-relaxed"></div>
+
+    <div class="mt-6 flex justify-end">
+      <button
+        type="button"
+        id="angle-modal-done"
+        class="px-4 py-2 text-xs font-medium text-white bg-[#111113] hover:bg-black rounded-xl transition-colors cursor-pointer"
+      >
+        Got it
+      </button>
+    </div>
+  </div>
+</div>
+  
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none transition-opacity duration-300">
     <div id="toast-text" class="px-4 py-2 rounded-full bg-[#111113] text-white text-xs font-medium shadow-lg"></div>
@@ -1294,12 +1330,33 @@
           [];
 
         let earnAngles = [];
-        if (Array.isArray(rawAngles)) {
-          earnAngles = rawAngles;
-        } else if (rawAngles && typeof rawAngles === 'object') {
-          earnAngles = Object.entries(rawAngles)
-            .filter(([, v]) => v && String(v).trim())
-            .map(([k, v]) => `${k.charAt(0).toUpperCase() + k.slice(1)}: ${v}`);
+       let earnAngles = [];
+if (Array.isArray(rawAngles)) {
+  earnAngles = rawAngles.map((v, idx) => {
+    if (v && typeof v === 'object') {
+      return {
+        label: v.label || v.type || `Idea ${idx + 1}`,
+        brief: v.brief || v.summary || '',
+        details: v.details || null
+      };
+    }
+    return { label: `Idea ${idx + 1}`, brief: String(v), details: null };
+  });
+} else if (rawAngles && typeof rawAngles === 'object') {
+  earnAngles = Object.entries(rawAngles)
+    .filter(([, v]) => v)
+    .map(([k, v]) => {
+      const label = k.charAt(0).toUpperCase() + k.slice(1);
+      if (v && typeof v === 'object') {
+        return {
+          label,
+          brief: v.brief || '',
+          details: v.details || null
+        };
+      }
+      return { label, brief: String(v), details: null };
+    });
+}
         }
 
         return {
@@ -1534,15 +1591,32 @@
         const card = document.createElement('article');
         card.className = `news-card flex flex-col justify-between`;
 
-        const anglesListHTML = hasAngles
-          ? item.earnAngles
-              .map(
-                (a) =>
-                  `<li class="text-xs text-[#4b5563] leading-relaxed pl-3 relative before:content-[''] before:w-1 before:h-1 before:rounded-full before:bg-[#9a9aa2] before:absolute before:left-0 before:top-2">${escapeHTML(a)}</li>`
-              )
-              .join('')
-          : '';
-
+       const anglesListHTML = hasAngles
+  ? item.earnAngles
+      .map((a, aIdx) => {
+        const label = typeof a === 'object' ? a.label : `Idea ${aIdx + 1}`;
+        const brief = typeof a === 'object' ? a.brief : String(a);
+        return `
+          <li class="p-3 rounded-xl bg-[#fafafa] border border-[#e8e8ec] flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#1d4ed8] mb-1">${escapeHTML(label)}</span>
+              <p class="text-xs text-[#3f3f46] leading-relaxed">${escapeHTML(brief)}</p>
+            </div>
+            <button
+              type="button"
+              data-action="angle-detail"
+              data-id="${escapeHTML(item.id)}"
+              data-angle-idx="${aIdx}"
+              class="shrink-0 px-2.5 py-1.5 text-[11px] font-medium rounded-lg border border-[#1d4ed8] text-[#1d4ed8] bg-white hover:bg-[#1d4ed8] hover:text-white transition-colors cursor-pointer"
+            >
+              Details
+            </button>
+          </li>
+        `;
+      })
+      .join('')
+  : '';
+        
         card.innerHTML = `
           <div>
             <div class="aspect-[16/9] w-full overflow-hidden bg-[#fafafa]">
@@ -1676,6 +1750,15 @@
             const panel = document.getElementById(`angles-${id}`);
             if (panel) panel.classList.toggle('open');
           }
+         if (action === 'angles') {
+  const panel = document.getElementById(`angles-${id}`);
+  if (panel) panel.classList.toggle('open');
+}
+if (action === 'angle-detail') {
+  const angleIdx = Number(btn.dataset.angleIdx);
+  const angle = item.earnAngles[angleIdx];
+  if (angle) openAngleModal(item, angle);
+} 
         });
       });
 
@@ -1704,7 +1787,49 @@
       renderNewsGrid();
       renderDrawer();
     }
+    function openAngleModal(item, angle) {
+  const label = typeof angle === 'object' ? angle.label : 'Earn Idea';
+  const brief = typeof angle === 'object' ? angle.brief : String(angle);
+  const details = typeof angle === 'object' ? angle.details : null;
 
+  document.getElementById('angle-modal-type').textContent = label;
+  document.getElementById('angle-modal-title').textContent = item.title;
+
+  const body = document.getElementById('angle-modal-body');
+  if (details && (details.offer || (details.steps && details.steps.length))) {
+    const stepsHTML = Array.isArray(details.steps)
+      ? `<ol class="list-decimal pl-4 space-y-1.5 mt-1.5">${details.steps.map((s) => `<li>${escapeHTML(s)}</li>`).join('')}</ol>`
+      : '';
+    const toolsHTML = Array.isArray(details.tools)
+      ? details.tools.map((t) => `<span class="inline-block px-2 py-0.5 rounded-md bg-[#fafafa] border border-[#e8e8ec] text-[11px] text-[#111113]">${escapeHTML(t)}</span>`).join(' ')
+      : '';
+
+    body.innerHTML = `
+      <p class="text-xs text-[#6e6e77] leading-relaxed">${escapeHTML(brief)}</p>
+      ${details.offer ? `<div><p class="font-semibold text-[#111113] mb-1">Exact Offer / Outcome</p><p>${escapeHTML(details.offer)}</p></div>` : ''}
+      ${stepsHTML ? `<div><p class="font-semibold text-[#111113]">First 3 Steps</p>${stepsHTML}</div>` : ''}
+      ${toolsHTML ? `<div><p class="font-semibold text-[#111113] mb-1.5">Tools &amp; Platforms</p><div class="flex flex-wrap gap-1.5">${toolsHTML}</div></div>` : ''}
+      ${details.potential ? `<div class="p-3 rounded-xl bg-[#eff6ff] border border-[#bfdbfe]"><p class="font-semibold text-[#1d4ed8] mb-0.5">Earning / Leverage Potential</p><p class="text-[#1e3a8a]">${escapeHTML(details.potential)}</p></div>` : ''}
+    `;
+  } else {
+    body.innerHTML = `
+      <p class="text-xs text-[#3f3f46] leading-relaxed">${escapeHTML(brief)}</p>
+      <p class="text-[11px] text-[#9a9aa2] italic">Full step-by-step blueprints appear automatically on new briefs generated with the updated Python script.</p>
+    `;
+  }
+
+  document.getElementById('angle-modal').classList.add('open');
+}
+
+function closeAngleModal() {
+  document.getElementById('angle-modal').classList.remove('open');
+}
+
+document.getElementById('angle-modal-close').addEventListener('click', closeAngleModal);
+document.getElementById('angle-modal-done').addEventListener('click', closeAngleModal);
+document.getElementById('angle-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'angle-modal') closeAngleModal();
+});
     function openWulModal(item) {
       editingWulItemId = item.id;
       document.getElementById('wul-modal-title').textContent = item.title;
