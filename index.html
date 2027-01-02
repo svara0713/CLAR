@@ -1749,10 +1749,7 @@ if (Array.isArray(rawAngles)) {
             const panel = document.getElementById(`angles-${id}`);
             if (panel) panel.classList.toggle('open');
           }
-         if (action === 'angles') {
-  const panel = document.getElementById(`angles-${id}`);
-  if (panel) panel.classList.toggle('open');
-}
+        
 if (action === 'angle-detail') {
   const angleIdx = Number(btn.dataset.angleIdx);
   const angle = item.earnAngles[angleIdx];
