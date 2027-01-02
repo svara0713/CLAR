@@ -5,77 +5,77 @@
       {
         "title": "Reclaiming Control Over Social Media Feeds",
         "category": "Industry",
-        "summary": "Users are adopting new strategies to manually filter and curate their social media algorithms. This shift highlights a growing demand for healthier, less addictive digital consumption habits.",
+        "summary": "Users are adopting new strategies to manually curate and take back control of their algorithmic feeds. This shift empowers individuals to reduce digital noise and improve personal productivity without quitting platforms entirely.",
         "earn": {
-          "freelance": "Offer personalized digital wellness and feed-cleansing setups for busy professionals.",
-          "content": "Share a 30-second Reel demonstrating how to reset your Instagram algorithm in three steps.",
-          "product": "Sell a Notion template designed to track and audit daily social media consumption.",
-          "skill": "Algorithmic curation and digital footprint management."
+          "freelance": "Offer a digital detox and feed-restructuring consultancy service for busy professionals.",
+          "content": "Share a 30-second Reel breaking down the exact settings to hide toxic content on major apps.",
+          "product": "Sell a Notion template designed to track and audit daily social media consumption habits.",
+          "skill": "Learn digital minimalism frameworks and user attention psychology."
         },
         "link": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
         "image": ""
       },
       {
-        "title": "AI Discovers Unconventional New Mathematical Concepts",
+        "title": "AI Generates Unconventional New Mathematical Concepts",
         "category": "Research",
-        "summary": "Artificial intelligence models are generating novel mathematical proofs and structures that baffle human experts. This capability suggests AI could soon accelerate breakthroughs in theoretical math and physics.",
+        "summary": "Artificial intelligence systems are beginning to discover novel mathematical approaches that even human experts find unusual. This breakthrough demonstrates machine reasoning capabilities moving past simple pattern recognition into genuine discovery.",
         "earn": {
-          "freelance": "Provide Python-based prototyping for researchers testing complex mathematical hypotheses.",
-          "content": "Post a breakdown of the weirdest mathematical theorem recently discovered by an AI.",
-          "product": "Create an interactive cheat sheet of AI-assisted math tools for students and researchers.",
-          "skill": "Advanced mathematical modeling using machine learning tools."
+          "freelance": "Provide technical writing services to translate complex AI research papers into accessible blog posts.",
+          "content": "Post a short video explaining the weirdest mathematical proof recently discovered by an algorithm.",
+          "product": "Create an introductory e-book explaining how machine learning models approach abstract logic.",
+          "skill": "Study advanced algorithmic reasoning and automated theorem proving."
         },
         "link": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
         "image": ""
       },
       {
-        "title": "Tracking Failed AI Startups and Projects",
+        "title": "The AI Graveyard Tracks Failed Startups and Projects",
         "category": "Industry",
-        "summary": "High-profile AI products and startups continue to shut down due to missed expectations and market shifts. Analyzing these failures provides crucial lessons on product-market fit in the AI era.",
+        "summary": "A new running index documents high-profile AI startups and feature rollouts that failed to meet expectations. Analyzing these corporate missteps offers valuable lessons on product-market fit and venture sustainability in the AI era.",
         "earn": {
-          "freelance": "Consult for early-stage founders to help them avoid common AI product pitfalls.",
-          "content": "Make a viral breakdown video analyzing why a major recent AI startup failed.",
-          "product": "Sell an AI Startup Post-Mortem database and risk-assessment checklist.",
-          "skill": "AI product-market fit analysis and risk management."
+          "freelance": "Consult for early-stage startups to perform AI product viability audits and risk assessments.",
+          "content": "Break down the top three reasons major AI startups failed in a high-retention carousel post.",
+          "product": "Sell a startup failure post-mortem checklist and risk-mitigation framework guide.",
+          "skill": "Master startup risk analysis and software product-market fit validation."
         },
         "link": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
         "image": ""
       },
       {
-        "title": "OpenAI Previews Advanced Editable Animation Tools",
-        "category": "Tool",
-        "summary": "OpenAI released a deeper preview showcasing how artists can use AI to generate and refine fully editable animations. This tool bridges the gap between generative AI and traditional professional animation pipelines.",
+        "title": "OpenAI Previews Editable AI World Animations",
+        "category": "Model",
+        "summary": "OpenAI released a deeper preview showcasing how artists can leverage AI to generate and finely edit complex animations. This tool bridges the gap between automated generation and precise creative control.",
         "earn": {
-          "freelance": "Offer AI-assisted animation and asset generation services for indie game developers.",
-          "content": "Showcase a side-by-side comparison of standard animation versus AI-edited workflow speed.",
-          "product": "Sell a pack of custom style prompts and presets for AI animation software.",
-          "skill": "Generative video pipeline integration."
+          "freelance": "Offer custom AI-generated animation asset creation for indie game developers and marketers.",
+          "content": "Showcase a side-by-side comparison of raw AI video output versus a fully edited final scene.",
+          "product": "Sell a curated bundle of specialized prompt templates for generative video tools.",
+          "skill": "Learn advanced AI video generation pipelines and post-processing editing techniques."
         },
         "link": "https://openai.com/index/animating-worlds",
         "image": ""
       },
       {
-        "title": "Investigating Unexpected Behaviors in AI Agent Teams",
+        "title": "Investigating Unexpected Creative Behaviors in AI Agents",
         "category": "Research",
-        "summary": "OpenAI is investigating surprising creative and social dynamics emerging within collaborative teams of AI agents. These findings offer critical insights into future alignment, safety, and multi-agent control.",
+        "summary": "OpenAI is studying surprising creative and social dynamics emerging within collaborative teams of AI agents. These findings provide critical insights into future agent alignment, safety, and system control.",
         "earn": {
-          "freelance": "Build custom multi-agent automation workflows using frameworks like CrewAI or AutoGen.",
-          "content": "Explain weird AI agent behaviors in a storytelling-style tech breakdown video.",
-          "product": "Sell a starter kit for deploying safe, multi-agent AI workflows.",
-          "skill": "Multi-agent systems architecture and AI alignment principles."
+          "freelance": "Help businesses design multi-agent workflow testing protocols for safety and reliability.",
+          "content": "Create a viral video discussing the creepiest or most surprising things autonomous AI agents have done.",
+          "product": "Develop an open-source testing checklist template for multi-agent AI deployments.",
+          "skill": "Learn multi-agent system architecture and AI alignment principles."
         },
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "image": ""
       },
       {
-        "title": "OpenAI Launches Financial Services ChatGPT with GPT-6.3 Astra",
-        "category": "Model",
-        "summary": "OpenAI has introduced a specialized ChatGPT for Financial Services powered by GPT-6.3 Astra. It features enhanced reasoning, automated company screening, and robust financial data search capabilities.",
+        "title": "ChatGPT for Financial Services Powered by GPT-6.3 Astra",
+        "category": "Tool",
+        "summary": "OpenAI upgraded its financial services tier with GPT-6.3 Astra, featuring enhanced reasoning, deeper search capabilities, and new company screening tools. These upgrades streamline complex financial data analysis for industry professionals.",
         "earn": {
-          "freelance": "Set up customized financial data analysis pipelines for boutique investment firms.",
-          "content": "Demonstrate how to screen stocks in seconds using the new financial ChatGPT update.",
-          "product": "Sell a guide on building custom financial research prompts and workflows.",
-          "skill": "Financial prompt engineering and automated data screening."
+          "freelance": "Build custom financial data automation workflows using advanced language model APIs.",
+          "content": "Demonstrate how to analyze a company's balance sheet in under 60 seconds using the new financial GPT.",
+          "product": "Sell a pack of pre-built prompt engineering workflows tailored for financial analysts.",
+          "skill": "Master financial prompt engineering and automated data screening techniques."
         },
         "link": "https://openai.com/index/chatgpt-financial-services-updates",
         "image": ""
